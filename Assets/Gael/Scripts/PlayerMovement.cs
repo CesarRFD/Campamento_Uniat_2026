@@ -3,7 +3,6 @@ using UnityEngine;
 [RequireComponent(typeof(Rigidbody))]
 public class PlayerMovement : MonoBehaviour
 {
-    [Header("Movimiento")]
     [SerializeField] private float moveSpeed = 5f;
 
     private Rigidbody rb;
@@ -12,6 +11,8 @@ public class PlayerMovement : MonoBehaviour
     private void Awake()
     {
         rb = GetComponent<Rigidbody>();
+
+        rb.useGravity = false;
         rb.freezeRotation = true;
     }
 
@@ -31,10 +32,6 @@ public class PlayerMovement : MonoBehaviour
             movementInput.y
         );
 
-        rb.linearVelocity = new Vector3(
-            movement.x * moveSpeed,
-            rb.linearVelocity.y,
-            movement.z * moveSpeed
-        );
+        rb.linearVelocity = movement * moveSpeed;
     }
 }
