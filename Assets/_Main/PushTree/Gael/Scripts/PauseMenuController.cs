@@ -26,6 +26,12 @@ public class PauseMenuController : MonoBehaviour
     [SerializeField] private MMF_Player openPauseFeedbacks;
     [SerializeField] private MMF_Player closePauseFeedbacks;
 
+    [Header("Settings Animation")]
+    [SerializeField] private CanvasGroup settingsCanvasGroup;
+    [SerializeField] private MMF_Player openSettingsFeedbacks;
+    [SerializeField] private MMF_Player closeSettingsFeedbacks;
+
+private bool isChangingPanel;
 private bool isTransitioning;
 
     private readonly List<Vector2Int> availableResolutions =
@@ -42,9 +48,12 @@ private void Start()
 {
     Time.timeScale = 1f;
 
-    pauseRoot.SetActive(false);
-    pausePanel.SetActive(true);
+    pausePanel.SetActive(false);
     settingsPanel.SetActive(false);
+
+    settingsCanvasGroup.alpha = 0f;
+    settingsCanvasGroup.interactable = false;
+    settingsCanvasGroup.blocksRaycasts = false;
 
     InitializeVolume();
     InitializeResolutions();
@@ -126,19 +135,45 @@ public void FinishClosingPause()
 
 public void OpenSettings()
 {
-    if (isTransitioning)
+    if (isChangingPanel)
         return;
 
-    pausePanel.SetActive(false);
+    isChangingPanel = true;
+
     settingsPanel.SetActive(true);
+
+    settingsCanvasGroup.alpha = 0f;
+    settingsCanvasGroup.interactable = true;
+    settingsCanvasGroup.blocksRaycasts = true;
+
+    openSettingsFeedbacks.PlayFeedbacks();
+}
+
+public void FinishOpeningSettings()
+{
+    isChangingPanel = false;
 }
 
 public void BackToPauseMenu()
 {
-    settingsPanel.SetActive(false);
-    pausePanel.SetActive(true);
+    if (isChangingPanel)
+        return;
+
+    isChangingPanel = true;
+
+    settingsCanvasGroup.interactable = false;
+    settingsCanvasGroup.blocksRaycasts = false;
+
+    closeSettingsFeedbacks.PlayFeedbacks();
 }
 
+public void FinishClosingSettings()
+{
+    settingsCanvasGroup.alpha = 0f;
+    settingsPanel.SetActive(false);
+
+    isChangingPanel = false;
+}
 
 public void ReturnToMainMenu()
 {
