@@ -1,13 +1,17 @@
-﻿namespace PushTree.César.Scripts
+﻿namespace _Main.PushTree.César.Scripts
 {
 using UnityEngine;
 
 public class DashEnemyDetector : MonoBehaviour
 {
     [Header("Detección")]
-    [SerializeField] private Transform detectionPoint;
     [SerializeField, Min(0.01f)] private float detectionRadius = 1.5f;
     [SerializeField] private LayerMask enemyLayer;
+    private Transform _detectionPoint;
+
+    private void Start() {
+        _detectionPoint = transform;
+    }
 
     /// <summary>
     /// Busca al enemigo más cercano al punto de detección.
@@ -16,8 +20,8 @@ public class DashEnemyDetector : MonoBehaviour
     {
         enemy = null;
 
-        Vector3 center = detectionPoint != null
-            ? detectionPoint.position
+        Vector3 center = _detectionPoint != null
+            ? _detectionPoint.position
             : transform.position;
 
         Collider[] detectedColliders = Physics.OverlapSphere(
@@ -30,7 +34,7 @@ public class DashEnemyDetector : MonoBehaviour
         if (detectedColliders.Length == 0)
             return false;
 
-        float _closestDistance = float.MaxValue;
+        float closestDistance = float.MaxValue;
 
         foreach (Collider detectedCollider in detectedColliders)
         {
@@ -40,10 +44,10 @@ public class DashEnemyDetector : MonoBehaviour
                 closestPoint - center
             ).sqrMagnitude;
 
-            if (distance >= _closestDistance)
+            if (distance >= closestDistance)
                 continue;
 
-            _closestDistance = distance;
+            closestDistance = distance;
 
             enemy = detectedCollider.attachedRigidbody != null
                 ? detectedCollider.attachedRigidbody.gameObject
@@ -55,8 +59,8 @@ public class DashEnemyDetector : MonoBehaviour
 
     private void OnDrawGizmosSelected()
     {
-        Vector3 center = detectionPoint != null
-            ? detectionPoint.position
+        Vector3 center = _detectionPoint != null
+            ? _detectionPoint.position
             : transform.position;
 
         Gizmos.color = Color.red;
