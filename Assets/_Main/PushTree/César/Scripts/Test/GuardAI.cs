@@ -52,6 +52,12 @@ using UnityEngine.AI;
 
         [Header("Depuración")]
         [SerializeField] private bool drawDebugGizmos = true;
+        
+        [Header("Prefabs")]
+        [SerializeField] private GameObject bulletPrefab;
+
+        [Header("Combat")]
+        [SerializeField] private Transform gunPosition;
 
         private NavMeshAgent _agent;
         private GuardState _currentState;
@@ -71,6 +77,7 @@ using UnityEngine.AI;
 
         private bool _hasPatrolDestination;
         private bool _hasSearchDestination;
+        private bool _hasCurrentState;
 
         private void Awake()
         {
@@ -82,6 +89,17 @@ using UnityEngine.AI;
 
         private void Start()
         {
+            if (!_agent.isOnNavMesh)
+            {
+                Debug.LogError(
+                $"{name} no está colocado sobre un NavMesh válido.",
+                gameObject
+                );
+
+                enabled = false;
+                return;
+            }
+
             ChangeState(GuardState.Wandering);
         }
 
@@ -109,12 +127,14 @@ using UnityEngine.AI;
 
         private void ChangeState(GuardState newState)
         {
-            if (_currentState == newState)
+            if (_hasCurrentState && _currentState == newState)
                 return;
 
-            ExitCurrentState();
+            if (_hasCurrentState)
+                ExitCurrentState();
 
             _currentState = newState;
+            _hasCurrentState = true;
 
             EnterCurrentState();
 
@@ -229,18 +249,37 @@ using UnityEngine.AI;
         private void SetNextPatrolDestination()
         {
             if (patrolPoints == null || patrolPoints.Length == 0)
+            {
+                _hasPatrolDestination = false;
+                _agent.isStopped = true;
                 return;
+            }
 
-            Transform patrolPoint = patrolPoints[_currentPatrolPoint];
+            for (int i = 0; i < patrolPoints.Length; i++)
+            {
+                Transform patrolPoint = patrolPoints[_currentPatrolPoint];
 
-            if (patrolPoint == null)
-                return;
+                if (patrolPoint != null)
+                {
+                    _agent.speed = wanderingSpeed;
+                    _agent.isStopped = false;
+                    _agent.SetDestination(patrolPoint.position);
 
-            _agent.speed = wanderingSpeed;
-            _agent.isStopped = false;
-            _agent.SetDestination(patrolPoint.position);
+                    _hasPatrolDestination = true;
+                    return;
+                }
 
-            _hasPatrolDestination = true;
+                _currentPatrolPoint =
+                    (_currentPatrolPoint + 1) % patrolPoints.Length;
+            }
+
+            _hasPatrolDestination = false;
+            _agent.isStopped = true;
+
+            Debug.LogWarning(
+            $"{name} no tiene puntos de patrulla válidos.",
+            gameObject
+            );
         }
 
         #endregion
@@ -374,14 +413,12 @@ using UnityEngine.AI;
 
             Debug.Log($"{name} atacó a {player.name}");
 
-            /*
-             * Aquí puedes colocar el daño:
-             *
-             * PlayerHealth playerHealth =
-             *     player.GetComponent<PlayerHealth>();
-             *
-             * playerHealth?.TakeDamage(damage);
-             */
+            Attack();
+        }
+
+        private void Attack() {
+            var bullet = Instantiate(bulletPrefab, gunPosition.position, transform.rotation * Quaternion.Euler(0, -90f, 0));
+            Destroy(bullet, 1f);
         }
 
         #endregion
