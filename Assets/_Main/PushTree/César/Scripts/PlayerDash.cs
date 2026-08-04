@@ -12,17 +12,29 @@
     {
         [Header("Referencias")]
         [SerializeField] private Camera playerCamera;
+        [SerializeField] private ControlMaster controlMaster;
+
+        [Header("Dirección con Gamepad")]
+        [SerializeField, Range(0f, 1f)]
+        private float rightStickDeadZone = 0.2f;
 
         [Header("Distancia")]
-        [SerializeField, Min(0f)] private float minimumDashDistance = 1.5f;
-        [SerializeField, Min(0f)] private float maximumDashDistance = 6f;
+        [SerializeField, Min(0f)]
+        private float minimumDashDistance = 1.5f;
+
+        [SerializeField, Min(0f)]
+        private float maximumDashDistance = 6f;
 
         [Header("Dash rápido")]
-        [SerializeField, Min(0.01f)] private float dashSpeed = 30f;
-        [SerializeField, Min(0.001f)] private float arrivalDistance = 0.02f;
+        [SerializeField, Min(0.01f)]
+        private float dashSpeed = 30f;
+
+        [SerializeField, Min(0.001f)]
+        private float arrivalDistance = 0.02f;
 
         [Header("Cooldown")]
-        [SerializeField, Min(0f)] private float failedDashCooldown = 2f;
+        [SerializeField, Min(0f)]
+        private float failedDashCooldown = 2f;
 
         public event Action<DashResult> DashFinished;
         public event Action CooldownStarted;
@@ -40,11 +52,16 @@
         private DashForce _dashForce;
         private DashEnemyDetector _dashEnemyDetector;
 
+        private InputAction _gamepadAimAction;
+
         private bool _isPreparingDash;
         private bool _isDashing;
         private bool _isOnCooldown;
+        private bool _isUsingGamepad;
 
         private float _receivedChargeValue;
+
+        private Vector3 _lastGamepadDirection;
 
         private Coroutine _dashCoroutine;
         private Coroutine _cooldownCoroutine;
@@ -52,28 +69,94 @@
         private void Awake()
         {
             _dashForce = GetComponent<DashForce>();
-            _dashEnemyDetector = GetComponent<DashEnemyDetector>();
+
+            _dashEnemyDetector =
+                GetComponent<DashEnemyDetector>();
 
             if (playerCamera == null)
                 playerCamera = Camera.main;
+
+            if (controlMaster == null)
+            {
+                controlMaster =
+                    FindFirstObjectByType<ControlMaster>();
+            }
+
+            _gamepadAimAction = new InputAction(
+                name: "Gamepad Dash Aim",
+                type: InputActionType.Value,
+                binding: "<Gamepad>/rightStick"
+            );
+
+            _lastGamepadDirection =
+                Vector3.ProjectOnPlane(
+                    transform.forward,
+                    Vector3.up
+                ).normalized;
+
+            if (_lastGamepadDirection.sqrMagnitude <= 0.001f)
+                _lastGamepadDirection = Vector3.forward;
         }
 
         private void OnEnable()
         {
-            if (_dashForce == null)
-                return;
+            if (_dashForce != null)
+            {
+                _dashForce.ChargeStarted +=
+                    OnDashPreparationStarted;
 
-            _dashForce.ChargeStarted += OnDashPreparationStarted;
-            _dashForce.DashStarted += OnDashStarted;
+                _dashForce.DashStarted +=
+                    OnDashStarted;
+
+                _dashForce.DashCancelled +=
+                    OnDashCancelled;
+            }
+
+            if (controlMaster != null)
+            {
+                controlMaster.InputDeviceChanged +=
+                    OnInputDeviceChanged;
+
+                ApplyInputDevice(
+                    controlMaster.CurrentInputDevice
+                );
+            }
+            else
+            {
+                ApplyInputDevice(
+                    ControlMaster.InputDeviceType.KeyboardMouse
+                );
+
+                Debug.LogWarning(
+                    "PlayerDash no encontró ControlMaster.",
+                    gameObject
+                );
+            }
+
+            _gamepadAimAction.Enable();
         }
 
         private void OnDisable()
         {
             if (_dashForce != null)
             {
-                _dashForce.ChargeStarted -= OnDashPreparationStarted;
-                _dashForce.DashStarted -= OnDashStarted;
+                _dashForce.ChargeStarted -=
+                    OnDashPreparationStarted;
+
+                _dashForce.DashStarted -=
+                    OnDashStarted;
+
+                _dashForce.DashCancelled -=
+                    OnDashCancelled;
             }
+
+            if (controlMaster != null)
+            {
+                controlMaster.InputDeviceChanged -=
+                    OnInputDeviceChanged;
+            }
+
+            _gamepadAimAction.Disable();
 
             if (_dashCoroutine != null)
             {
@@ -90,19 +173,148 @@
             _isPreparingDash = false;
             _isDashing = false;
             _isOnCooldown = false;
+
+            Cursor.visible = true;
+        }
+
+        private void OnDestroy()
+        {
+            _gamepadAimAction?.Dispose();
+        }
+
+        private void Update()
+        {
+            if (!_isUsingGamepad)
+                return;
+
+            UpdateLastGamepadDirection();
+        }
+
+        private void OnInputDeviceChanged(
+            ControlMaster.InputDeviceType inputDevice)
+        {
+            ApplyInputDevice(inputDevice);
+        }
+
+        private void ApplyInputDevice(
+            ControlMaster.InputDeviceType inputDevice)
+        {
+            _isUsingGamepad =
+                inputDevice ==
+                ControlMaster.InputDeviceType.Gamepad;
+
+            /*
+             * No bloqueamos el mouse. Solo ocultamos el cursor.
+             * De esta forma, moverlo permite que ControlMaster
+             * detecte nuevamente teclado/mouse.
+             */
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = !_isUsingGamepad;
+
+            if (_isUsingGamepad)
+            {
+                UpdateLastGamepadDirection();
+
+                Debug.Log(
+                    "PlayerDash utilizará el stick derecho.",
+                    gameObject
+                );
+            }
+            else
+            {
+                Debug.Log(
+                    "PlayerDash utilizará la posición del mouse.",
+                    gameObject
+                );
+            }
+        }
+
+        private void UpdateLastGamepadDirection()
+        {
+            Vector2 stickInput =
+                _gamepadAimAction.ReadValue<Vector2>();
+
+            if (stickInput.sqrMagnitude <
+                rightStickDeadZone * rightStickDeadZone)
+            {
+                return;
+            }
+
+            Vector3 direction =
+                ConvertStickToWorldDirection(
+                    stickInput.normalized
+                );
+
+            if (direction.sqrMagnitude <= 0.001f)
+                return;
+
+            _lastGamepadDirection =
+                direction.normalized;
+        }
+
+        private Vector3 ConvertStickToWorldDirection(
+            Vector2 stickInput)
+        {
+            if (playerCamera == null)
+            {
+                return new Vector3(
+                    stickInput.x,
+                    0f,
+                    stickInput.y
+                ).normalized;
+            }
+
+            /*
+             * La derecha de la cámara corresponde a derecha
+             * en pantalla.
+             */
+            Vector3 cameraRight =
+                Vector3.ProjectOnPlane(
+                    playerCamera.transform.right,
+                    Vector3.up
+                ).normalized;
+
+            /*
+             * El eje vertical de la cámara corresponde a arriba
+             * en pantalla, proyectado sobre el suelo XZ.
+             */
+            Vector3 cameraUp =
+                Vector3.ProjectOnPlane(
+                    playerCamera.transform.up,
+                    Vector3.up
+                ).normalized;
+
+            if (cameraRight.sqrMagnitude <= 0.001f)
+                cameraRight = Vector3.right;
+
+            if (cameraUp.sqrMagnitude <= 0.001f)
+                cameraUp = Vector3.forward;
+
+            Vector3 direction =
+                cameraRight * stickInput.x +
+                cameraUp * stickInput.y;
+
+            direction.y = 0f;
+
+            return direction.normalized;
         }
 
         private void OnDashPreparationStarted()
         {
             if (_isDashing || _isOnCooldown)
             {
-                Debug.Log("El dash no está disponible.");
+                Debug.Log(
+                    "El dash no está disponible."
+                );
+
                 return;
             }
 
             _isPreparingDash = true;
 
-            Debug.Log("El jugador comenzó a preparar el dash.");
+            Debug.Log(
+                "El jugador comenzó a preparar el dash."
+            );
         }
 
         private void OnDashStarted(float chargeValue)
@@ -116,16 +328,43 @@
             _isPreparingDash = false;
             _isDashing = true;
 
-            _receivedChargeValue = Mathf.Clamp01(chargeValue);
+            _receivedChargeValue =
+                Mathf.Clamp01(chargeValue);
 
             Debug.Log(
-                $"Dash iniciado con carga: {_receivedChargeValue:F2}"
+                $"Dash iniciado con carga: " +
+                $"{_receivedChargeValue:F2}"
             );
 
             PerformSmoothDash();
 
-            // Para utilizar el dash instantáneo:
+            // Para usar teletransporte:
             // PerformInstantDash();
+        }
+
+        private void OnDashCancelled()
+        {
+            if (_isPreparingDash && !_isDashing)
+            {
+                _isPreparingDash = false;
+
+                Debug.Log(
+                    "Preparación del dash cancelada."
+                );
+
+                return;
+            }
+
+            if (!_isDashing)
+                return;
+
+            if (_dashCoroutine != null)
+            {
+                StopCoroutine(_dashCoroutine);
+                _dashCoroutine = null;
+            }
+
+            FinishDash(DashResult.Cancelled);
         }
 
         private bool TryCalculateDashDestination(
@@ -133,12 +372,69 @@
         {
             destination = transform.position;
 
-            if (playerCamera == null || Mouse.current == null)
+            Vector3 dashDirection;
+
+            bool directionFound =
+                _isUsingGamepad
+                    ? TryGetGamepadDirection(
+                        out dashDirection
+                    )
+                    : TryGetMouseDirection(
+                        out dashDirection
+                    );
+
+            if (!directionFound)
                 return false;
 
-            Ray mouseRay = playerCamera.ScreenPointToRay(
-                Mouse.current.position.ReadValue()
+            float dashDistance = Mathf.Lerp(
+                minimumDashDistance,
+                maximumDashDistance,
+                _receivedChargeValue
             );
+
+            destination =
+                transform.position +
+                dashDirection * dashDistance;
+
+            destination.y =
+                transform.position.y;
+
+            return true;
+        }
+
+        private bool TryGetGamepadDirection(
+            out Vector3 dashDirection)
+        {
+            UpdateLastGamepadDirection();
+
+            dashDirection =
+                _lastGamepadDirection;
+
+            dashDirection.y = 0f;
+
+            if (dashDirection.sqrMagnitude <= 0.001f)
+                return false;
+
+            dashDirection.Normalize();
+
+            return true;
+        }
+
+        private bool TryGetMouseDirection(
+            out Vector3 dashDirection)
+        {
+            dashDirection = Vector3.zero;
+
+            if (playerCamera == null ||
+                Mouse.current == null)
+            {
+                return false;
+            }
+
+            Ray mouseRay =
+                playerCamera.ScreenPointToRay(
+                    Mouse.current.position.ReadValue()
+                );
 
             Plane groundPlane = new Plane(
                 Vector3.up,
@@ -155,28 +451,20 @@
             Vector3 mouseWorldPosition =
                 mouseRay.GetPoint(rayDistance);
 
-            Vector3 dashDirection = new Vector3(
-                mouseWorldPosition.x - transform.position.x,
+            dashDirection = new Vector3(
+                mouseWorldPosition.x -
+                transform.position.x,
+
                 0f,
-                mouseWorldPosition.z - transform.position.z
+
+                mouseWorldPosition.z -
+                transform.position.z
             );
 
             if (dashDirection.sqrMagnitude <= 0.001f)
                 return false;
 
             dashDirection.Normalize();
-
-            float dashDistance = Mathf.Lerp(
-                minimumDashDistance,
-                maximumDashDistance,
-                _receivedChargeValue
-            );
-
-            destination =
-                transform.position +
-                dashDirection * dashDistance;
-
-            destination.y = transform.position.y;
 
             return true;
         }
@@ -230,11 +518,12 @@
                        transform.position,
                        destination) > arrivalDistance)
             {
-                transform.position = Vector3.MoveTowards(
-                    transform.position,
-                    destination,
-                    dashSpeed * Time.deltaTime
-                );
+                transform.position =
+                    Vector3.MoveTowards(
+                        transform.position,
+                        destination,
+                        dashSpeed * Time.deltaTime
+                    );
 
                 yield return null;
             }
@@ -327,7 +616,8 @@
             CooldownStarted?.Invoke();
 
             Debug.Log(
-                $"Cooldown iniciado: {failedDashCooldown:F2} segundos."
+                $"Cooldown iniciado: " +
+                $"{failedDashCooldown:F2} segundos."
             );
         }
 
@@ -342,13 +632,11 @@
 
             CooldownFinished?.Invoke();
 
-            Debug.Log("El dash vuelve a estar disponible.");
+            Debug.Log(
+                "El dash vuelve a estar disponible."
+            );
         }
 
-        /// <summary>
-        /// Recupera inmediatamente el dash, aunque siga en cooldown.
-        /// Puede llamarse cuando el jugador mate a un enemigo por otro medio.
-        /// </summary>
         public void RecoverDash()
         {
             if (!_isOnCooldown)
@@ -364,7 +652,9 @@
 
             CooldownFinished?.Invoke();
 
-            Debug.Log("El dash fue recuperado anticipadamente.");
+            Debug.Log(
+                "El dash fue recuperado anticipadamente."
+            );
         }
     }
 }
