@@ -60,6 +60,7 @@ using UnityEngine.AI;
         [SerializeField] private Transform gunPosition;
 
         private NavMeshAgent _agent;
+        private Rigidbody _rigidbody;
         private GuardState _currentState;
 
         private Vector3 _lastKnownPlayerPosition;
@@ -82,6 +83,15 @@ using UnityEngine.AI;
         private void Awake()
         {
             _agent = GetComponent<NavMeshAgent>();
+            _rigidbody = GetComponent<Rigidbody>();
+
+            _rigidbody.isKinematic = true;
+            _rigidbody.useGravity = false;
+            _rigidbody.detectCollisions = true;
+
+            _rigidbody.constraints =
+                RigidbodyConstraints.FreezeRotationX |
+                RigidbodyConstraints.FreezeRotationZ;
 
             if (visionOrigin == null)
                 visionOrigin = transform;

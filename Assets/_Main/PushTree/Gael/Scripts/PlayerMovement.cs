@@ -1,37 +1,85 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(Rigidbody))]
 public class PlayerMovement : MonoBehaviour
 {
-    [SerializeField] private float moveSpeed = 5f;
+    [SerializeField, Min(0f)] private float moveSpeed = 5f;
 
-    private Rigidbody rb;
-    private Vector2 movementInput;
+    private Rigidbody _rigidbody;
+    private InputAction _moveAction;
+    private Vector2 _movementInput;
 
     private void Awake()
     {
-        rb = GetComponent<Rigidbody>();
+        _rigidbody = GetComponent<Rigidbody>();
 
-        rb.useGravity = false;
-        rb.freezeRotation = true;
+        _rigidbody.isKinematic = true;
+        _rigidbody.useGravity = false;
+        _rigidbody.freezeRotation = true;
+        _rigidbody.interpolation = RigidbodyInterpolation.Interpolate;
+
+        CreateMoveAction();
+    }
+
+    private void OnEnable()
+    {
+        _moveAction.Enable();
+    }
+
+    private void OnDisable()
+    {
+        _moveAction.Disable();
+        _movementInput = Vector2.zero;
+    }
+
+    private void OnDestroy()
+    {
+        _moveAction?.Dispose();
     }
 
     private void Update()
     {
-        float horizontal = Input.GetAxisRaw("Horizontal");
-        float vertical = Input.GetAxisRaw("Vertical");
+        _movementInput = _moveAction.ReadValue<Vector2>();
 
-        movementInput = new Vector2(horizontal, vertical).normalized;
+        if (_movementInput.sqrMagnitude > 1f)
+            _movementInput.Normalize();
     }
 
     private void FixedUpdate()
     {
-        Vector3 movement = new Vector3(
-            movementInput.x,
+        Vector3 movementDirection = new Vector3(
+            _movementInput.x,
             0f,
-            movementInput.y
+            _movementInput.y
         );
 
-        rb.linearVelocity = movement * moveSpeed;
+        Vector3 nextPosition =
+            _rigidbody.position +
+            movementDirection * moveSpeed * Time.fixedDeltaTime;
+
+        _rigidbody.MovePosition(nextPosition);
+    }
+
+    private void CreateMoveAction()
+    {
+        _moveAction = new InputAction(
+            name: "Move",
+            type: InputActionType.Value
+        );
+
+        _moveAction.AddCompositeBinding("2DVector")
+            .With("Up", "<Keyboard>/w")
+            .With("Down", "<Keyboard>/s")
+            .With("Left", "<Keyboard>/a")
+            .With("Right", "<Keyboard>/d");
+
+        _moveAction.AddCompositeBinding("2DVector")
+            .With("Up", "<Keyboard>/upArrow")
+            .With("Down", "<Keyboard>/downArrow")
+            .With("Left", "<Keyboard>/leftArrow")
+            .With("Right", "<Keyboard>/rightArrow");
+
+        _moveAction.AddBinding("<Gamepad>/leftStick");
     }
 }
