@@ -3,6 +3,8 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using MoreMountains.Feedbacks;
+
 
 public class PauseMenuController : MonoBehaviour
 {
@@ -17,6 +19,15 @@ public class PauseMenuController : MonoBehaviour
     [SerializeField] private Slider masterVolumeSlider;
     [SerializeField] private TMP_Dropdown resolutionDropdown;
 
+    [Header("Pause Root")]
+    [SerializeField] private GameObject pauseRoot;
+
+    [Header("Pause Feedbacks")]
+    [SerializeField] private MMF_Player openPauseFeedbacks;
+    [SerializeField] private MMF_Player closePauseFeedbacks;
+
+private bool isTransitioning;
+
     private readonly List<Vector2Int> availableResolutions =
         new List<Vector2Int>();
 
@@ -27,87 +38,113 @@ public class PauseMenuController : MonoBehaviour
     private CursorLockMode previousCursorLockMode;
     private bool previousCursorVisible;
 
-    private void Start()
-    {
-        Time.timeScale = 1f;
+private void Start()
+{
+    Time.timeScale = 1f;
 
-        pausePanel.SetActive(false);
-        settingsPanel.SetActive(false);
+    pauseRoot.SetActive(false);
+    pausePanel.SetActive(true);
+    settingsPanel.SetActive(false);
 
-        InitializeVolume();
-        InitializeResolutions();
-    }
+    InitializeVolume();
+    InitializeResolutions();
+}
 
     private void Update()
+{
+    bool pauseKeyPressed =
+        Input.GetKeyDown(KeyCode.Escape) ||
+        Input.GetKeyDown(KeyCode.Tab);
+
+    if (!pauseKeyPressed || isTransitioning)
+        return;
+
+    if (settingsPanel.activeSelf)
     {
-        bool pauseKeyPressed =
-            Input.GetKeyDown(KeyCode.Escape) ||
-            Input.GetKeyDown(KeyCode.Tab);
-
-        if (!pauseKeyPressed)
-            return;
-
-        if (settingsPanel.activeSelf)
-        {
-            BackToPauseMenu();
-        }
-        else if (isPaused)
-        {
-            ResumeGame();
-        }
-        else
-        {
-            PauseGame();
-        }
+        BackToPauseMenu();
     }
-
-    public void PauseGame()
+    else if (isPaused)
     {
-        if (isPaused)
-            return;
-
-        isPaused = true;
-        Time.timeScale = 0f;
-
-        previousCursorLockMode = Cursor.lockState;
-        previousCursorVisible = Cursor.visible;
-
-        Cursor.lockState = CursorLockMode.None;
-        Cursor.visible = true;
-
-        settingsPanel.SetActive(false);
-        pausePanel.SetActive(true);
+        ResumeGame();
     }
-
-    public void ResumeGame()
+    else
     {
-        isPaused = false;
-        Time.timeScale = 1f;
-
-        pausePanel.SetActive(false);
-        settingsPanel.SetActive(false);
-
-        Cursor.lockState = previousCursorLockMode;
-        Cursor.visible = previousCursorVisible;
+        PauseGame();
     }
+}
 
-    public void OpenSettings()
-    {
-        pausePanel.SetActive(false);
-        settingsPanel.SetActive(true);
-    }
+   public void PauseGame()
+{
+    if (isPaused || isTransitioning)
+        return;
 
-    public void BackToPauseMenu()
-    {
-        settingsPanel.SetActive(false);
-        pausePanel.SetActive(true);
-    }
+    isPaused = true;
+    isTransitioning = true;
 
-    public void ReturnToMainMenu()
-    {
-        Time.timeScale = 1f;
-        SceneManager.LoadScene(mainMenuScene);
-    }
+    previousCursorLockMode = Cursor.lockState;
+    previousCursorVisible = Cursor.visible;
+
+    Cursor.lockState = CursorLockMode.None;
+    Cursor.visible = true;
+
+    pausePanel.SetActive(true);
+    settingsPanel.SetActive(false);
+    pauseRoot.SetActive(true);
+
+    Time.timeScale = 0f;
+
+    openPauseFeedbacks.PlayFeedbacks();
+}
+
+public void FinishOpeningPause()
+{
+    isTransitioning = false;
+}
+
+public void ResumeGame()
+{
+    if (!isPaused || isTransitioning)
+        return;
+
+    isTransitioning = true;
+
+    closePauseFeedbacks.PlayFeedbacks();
+}
+
+public void FinishClosingPause()
+{
+    pauseRoot.SetActive(false);
+
+    isPaused = false;
+    isTransitioning = false;
+
+    Time.timeScale = 1f;
+
+    Cursor.lockState = previousCursorLockMode;
+    Cursor.visible = previousCursorVisible;
+}
+
+public void OpenSettings()
+{
+    if (isTransitioning)
+        return;
+
+    pausePanel.SetActive(false);
+    settingsPanel.SetActive(true);
+}
+
+public void BackToPauseMenu()
+{
+    settingsPanel.SetActive(false);
+    pausePanel.SetActive(true);
+}
+
+
+public void ReturnToMainMenu()
+{
+    Time.timeScale = 1f;
+    SceneManager.LoadScene(mainMenuScene);
+}
 
     private void InitializeVolume()
     {
