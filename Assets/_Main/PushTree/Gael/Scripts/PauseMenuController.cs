@@ -1,0 +1,228 @@
+using System.Collections.Generic;
+using TMPro;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+
+public class PauseMenuController : MonoBehaviour
+{
+    [Header("Scene")]
+    [SerializeField] private string mainMenuScene = "MainMenu";
+
+    [Header("Panels")]
+    [SerializeField] private GameObject pausePanel;
+    [SerializeField] private GameObject settingsPanel;
+
+    [Header("Settings UI")]
+    [SerializeField] private Slider masterVolumeSlider;
+    [SerializeField] private TMP_Dropdown resolutionDropdown;
+
+    private readonly List<Vector2Int> availableResolutions =
+        new List<Vector2Int>();
+
+    private const string MasterVolumeKey = "MasterVolume";
+
+    private bool isPaused;
+
+    private CursorLockMode previousCursorLockMode;
+    private bool previousCursorVisible;
+
+    private void Start()
+    {
+        Time.timeScale = 1f;
+
+        pausePanel.SetActive(false);
+        settingsPanel.SetActive(false);
+
+        InitializeVolume();
+        InitializeResolutions();
+    }
+
+    private void Update()
+    {
+        bool pauseKeyPressed =
+            Input.GetKeyDown(KeyCode.Escape) ||
+            Input.GetKeyDown(KeyCode.Tab);
+
+        if (!pauseKeyPressed)
+            return;
+
+        if (settingsPanel.activeSelf)
+        {
+            BackToPauseMenu();
+        }
+        else if (isPaused)
+        {
+            ResumeGame();
+        }
+        else
+        {
+            PauseGame();
+        }
+    }
+
+    public void PauseGame()
+    {
+        if (isPaused)
+            return;
+
+        isPaused = true;
+        Time.timeScale = 0f;
+
+        previousCursorLockMode = Cursor.lockState;
+        previousCursorVisible = Cursor.visible;
+
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+
+        settingsPanel.SetActive(false);
+        pausePanel.SetActive(true);
+    }
+
+    public void ResumeGame()
+    {
+        isPaused = false;
+        Time.timeScale = 1f;
+
+        pausePanel.SetActive(false);
+        settingsPanel.SetActive(false);
+
+        Cursor.lockState = previousCursorLockMode;
+        Cursor.visible = previousCursorVisible;
+    }
+
+    public void OpenSettings()
+    {
+        pausePanel.SetActive(false);
+        settingsPanel.SetActive(true);
+    }
+
+    public void BackToPauseMenu()
+    {
+        settingsPanel.SetActive(false);
+        pausePanel.SetActive(true);
+    }
+
+    public void ReturnToMainMenu()
+    {
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(mainMenuScene);
+    }
+
+    private void InitializeVolume()
+    {
+        float savedVolume =
+            PlayerPrefs.GetFloat(MasterVolumeKey, 1f);
+
+        AudioListener.volume = savedVolume;
+
+        masterVolumeSlider.SetValueWithoutNotify(savedVolume);
+        masterVolumeSlider.onValueChanged.AddListener(
+            SetMasterVolume
+        );
+    }
+
+    public void SetMasterVolume(float volume)
+    {
+        AudioListener.volume = volume;
+
+        PlayerPrefs.SetFloat(MasterVolumeKey, volume);
+        PlayerPrefs.Save();
+    }
+
+    private void InitializeResolutions()
+    {
+        availableResolutions.Clear();
+        resolutionDropdown.ClearOptions();
+
+        List<string> options = new List<string>();
+        HashSet<string> addedResolutions = new HashSet<string>();
+
+        int currentResolutionIndex = 0;
+
+        foreach (Resolution resolution in Screen.resolutions)
+        {
+            string option =
+                resolution.width + " x " + resolution.height;
+
+            if (!addedResolutions.Add(option))
+                continue;
+
+            availableResolutions.Add(
+                new Vector2Int(
+                    resolution.width,
+                    resolution.height
+                )
+            );
+
+            options.Add(option);
+
+            if (resolution.width == Screen.width &&
+                resolution.height == Screen.height)
+            {
+                currentResolutionIndex =
+                    availableResolutions.Count - 1;
+            }
+        }
+
+        if (availableResolutions.Count == 0)
+        {
+            availableResolutions.Add(
+                new Vector2Int(Screen.width, Screen.height)
+            );
+
+            options.Add(Screen.width + " x " + Screen.height);
+            currentResolutionIndex = 0;
+        }
+
+        resolutionDropdown.AddOptions(options);
+
+        resolutionDropdown.SetValueWithoutNotify(
+            currentResolutionIndex
+        );
+
+        resolutionDropdown.RefreshShownValue();
+
+        resolutionDropdown.onValueChanged.AddListener(
+            SetResolution
+        );
+    }
+
+    public void SetResolution(int resolutionIndex)
+    {
+        if (resolutionIndex < 0 ||
+            resolutionIndex >= availableResolutions.Count)
+        {
+            Debug.LogWarning("Resolucion invalidad");
+            return;
+        }
+
+        Vector2Int selectedResolution =
+            availableResolutions[resolutionIndex];
+
+        Screen.SetResolution(
+            selectedResolution.x,
+            selectedResolution.y,
+            Screen.fullScreenMode
+        );
+    }
+
+    private void OnDestroy()
+    {
+        if (masterVolumeSlider != null)
+        {
+            masterVolumeSlider.onValueChanged.RemoveListener(
+                SetMasterVolume
+            );
+        }
+
+        if (resolutionDropdown != null)
+        {
+            resolutionDropdown.onValueChanged.RemoveListener(
+                SetResolution
+            );
+        }
+
+        Time.timeScale = 1f;
+    }
+}
