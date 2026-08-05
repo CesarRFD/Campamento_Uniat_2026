@@ -1,44 +1,36 @@
-using UnityEngine;
-using TMPro;
+namespace _Main.PushTree.Diego.UI {
 using System.Collections;
+using TMPro;
+using UnityEngine;
 using UnityEngine.UI;
 
-public class CinematicText : MonoBehaviour
-{
+public class CinematicText : MonoBehaviour {
     [System.Serializable]
-    public class CinematicFrame
-    {
+    public class CinematicFrame {
         public Sprite image;
 
-        [TextArea(2, 4)]
-        public string message;
+        [TextArea(2, 4)] public string message;
     }
 
 
-    [Header("References")]
-    [SerializeField] private TMP_Text textUI;
+    [Header("References")] [SerializeField] private TMP_Text textUI;
     [SerializeField] private Image imageUI;
     [SerializeField] private Image blackScreen;
 
 
-    [Header("Scenes")]
-    [SerializeField] private CinematicFrame[] frames;
+    [Header("Scenes")] [SerializeField] private CinematicFrame[] frames;
 
 
-    [Header("Text")]
-    [SerializeField] private float letterDelay = 0.05f;
+    [Header("Text")] [SerializeField] private float letterDelay = 0.05f;
 
 
-    [Header("Control")]
-    [SerializeField] private KeyCode continueKey = KeyCode.Space;
+    [Header("Control")] [SerializeField] private KeyCode continueKey = KeyCode.Space;
 
 
-    [Header("Fade")]
-    [SerializeField] private float fadeSpeed = 2f;
+    [Header("Fade")] [SerializeField] private float fadeSpeed = 2f;
     [SerializeField] private float textFadeDuration = 0.4f;
 
-    [Header("Continue Text")]
-    [SerializeField] private TMP_Text continueText;
+    [Header("Continue Text")] [SerializeField] private TMP_Text continueText;
 
     private Coroutine typingCoroutine;
     private Coroutine changeCoroutine;
@@ -50,8 +42,7 @@ public class CinematicText : MonoBehaviour
 
 
 
-    void Start()
-    {
+    void Start() {
         blackScreen.color = new Color(0, 0, 0, 1);
 
         continueText.gameObject.SetActive(false);
@@ -66,8 +57,7 @@ public class CinematicText : MonoBehaviour
 
 
 
-    void Update()
-    {
+    void Update() {
         if (!Input.GetKeyDown(continueKey))
             return;
 
@@ -82,10 +72,8 @@ public class CinematicText : MonoBehaviour
 
 
 
-    void ShowFrame()
-    {
-        if (currentFrame >= frames.Length)
-        {
+    void ShowFrame() {
+        if (currentFrame >= frames.Length){
             EndCinematic();
             return;
         }
@@ -104,8 +92,7 @@ public class CinematicText : MonoBehaviour
 
 
 
-    IEnumerator TypeText(string message)
-    {
+    IEnumerator TypeText(string message) {
         isTyping = true;
 
 
@@ -118,8 +105,7 @@ public class CinematicText : MonoBehaviour
         textUI.maxVisibleCharacters = 0;
 
 
-        for (int i = 0; i <= totalCharacters; i++)
-        {
+        for (int i = 0; i <= totalCharacters; i++){
             textUI.maxVisibleCharacters = i;
 
             yield return new WaitForSeconds(letterDelay);
@@ -133,16 +119,14 @@ public class CinematicText : MonoBehaviour
         SetAlpha(continueText, 0f);
 
         yield return StartCoroutine(
-            FadeText(continueText, 1f, textFadeDuration)
+        FadeText(continueText, 1f, textFadeDuration)
         );
     }
 
 
 
-    void NextFrame()
-    {
-        if (currentFrame >= frames.Length - 1)
-        {
+    void NextFrame() {
+        if (currentFrame >= frames.Length - 1){
             EndCinematic();
             return;
         }
@@ -161,43 +145,40 @@ public class CinematicText : MonoBehaviour
 
 
 
-    IEnumerator ChangeFrame()
-{
-    changingScene = true;
+    IEnumerator ChangeFrame() {
+        changingScene = true;
 
-    // Desvanecer ambos textos al mismo tiempo
-    Coroutine textFade = StartCoroutine(FadeText(textUI, 0f, textFadeDuration));
-    Coroutine continueFade = StartCoroutine(FadeText(continueText, 0f, textFadeDuration));
+        // Desvanecer ambos textos al mismo tiempo
+        Coroutine textFade = StartCoroutine(FadeText(textUI, 0f, textFadeDuration));
+        Coroutine continueFade = StartCoroutine(FadeText(continueText, 0f, textFadeDuration));
 
-    yield return textFade;
-    yield return continueFade;
+        yield return textFade;
+        yield return continueFade;
 
-    continueText.gameObject.SetActive(false);
+        continueText.gameObject.SetActive(false);
 
-    // Ahora sí, tapa la imagen
-    yield return StartCoroutine(FadeBlack(1));
+        // Ahora sí, tapa la imagen
+        yield return StartCoroutine(FadeBlack(1));
 
-    // Restaurar alpha para el siguiente mensaje
-    SetAlpha(textUI, 1f);
-    SetAlpha(continueText, 0f);
+        // Restaurar alpha para el siguiente mensaje
+        SetAlpha(textUI, 1f);
+        SetAlpha(continueText, 0f);
 
-    // Cambiar imagen y empezar el nuevo texto
-    ShowFrame();
+        // Cambiar imagen y empezar el nuevo texto
+        ShowFrame();
 
-    // Mostrar la nueva imagen
-    yield return StartCoroutine(FadeBlack(0));
+        // Mostrar la nueva imagen
+        yield return StartCoroutine(FadeBlack(0));
 
-    changingScene = false;
-}
+        changingScene = false;
+    }
 
-    IEnumerator FadeText(TMP_Text text, float targetAlpha, float duration)
-    {
+    IEnumerator FadeText(TMP_Text text, float targetAlpha, float duration) {
         Color color = text.color;
         float startAlpha = color.a;
         float t = 0f;
 
-        while (t < duration)
-        {
+        while (t < duration){
             t += Time.deltaTime;
 
             color.a = Mathf.Lerp(startAlpha, targetAlpha, t / duration);
@@ -210,23 +191,20 @@ public class CinematicText : MonoBehaviour
         text.color = color;
     }
 
-    void SetAlpha(TMP_Text text, float alpha)
-    {
+    void SetAlpha(TMP_Text text, float alpha) {
         Color c = text.color;
         c.a = alpha;
         text.color = c;
     }
-    IEnumerator FadeBlack(float targetAlpha)
-    {
+    IEnumerator FadeBlack(float targetAlpha) {
         float alpha = blackScreen.color.a;
 
 
-        while (!Mathf.Approximately(alpha, targetAlpha))
-        {
+        while (!Mathf.Approximately(alpha, targetAlpha)){
             alpha = Mathf.MoveTowards(
-                alpha,
-                targetAlpha,
-                fadeSpeed * Time.deltaTime
+            alpha,
+            targetAlpha,
+            fadeSpeed * Time.deltaTime
             );
 
 
@@ -240,8 +218,8 @@ public class CinematicText : MonoBehaviour
 
 
 
-    void EndCinematic()
-    {
+    void EndCinematic() {
         Debug.Log("Se acabó la cinemática");
     }
+}
 }

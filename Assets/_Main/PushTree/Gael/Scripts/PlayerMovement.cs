@@ -1,6 +1,10 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+
+namespace _Main.PushTree.Gael.Scripts {
+
+
 [RequireComponent(typeof(Rigidbody))]
 public class PlayerMovement : MonoBehaviour
 {
@@ -49,9 +53,9 @@ public class PlayerMovement : MonoBehaviour
     private void FixedUpdate()
     {
         Vector3 movementDirection = new Vector3(
-            _movementInput.x,
-            0f,
-            _movementInput.y
+        _movementInput.x,
+        0f,
+        _movementInput.y
         );
 
         Vector3 nextPosition =
@@ -64,8 +68,8 @@ public class PlayerMovement : MonoBehaviour
     private void CreateMoveAction()
     {
         _moveAction = new InputAction(
-            name: "Move",
-            type: InputActionType.Value
+        name: "Move",
+        type: InputActionType.Value
         );
 
         _moveAction.AddCompositeBinding("2DVector")
@@ -82,4 +86,5 @@ public class PlayerMovement : MonoBehaviour
 
         _moveAction.AddBinding("<Gamepad>/leftStick");
     }
+}
 }
