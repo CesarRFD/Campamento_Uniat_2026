@@ -1,9 +1,5 @@
 fileFormatVersion: 2
-<<<<<<<< HEAD:Assets/Luis/map.png.meta
-guid: 7caa67b0de930fd4e887a2459cdfb09a
-========
-guid: a0b982dab3ab22b44acaf9a5a9187a95
->>>>>>>> Diego:Assets/_Main/PushTree/Diego/UI/Sprites/forest.png.meta
+guid: b3203108399b6754cb22c2cef65b6719
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -41,17 +37,10 @@ TextureImporter:
     filterMode: 1
     aniso: 1
     mipBias: 0
-<<<<<<<< HEAD:Assets/Luis/map.png.meta
-    wrapU: 0
-    wrapV: 0
-    wrapW: 0
-  nPOTScale: 1
-========
     wrapU: 1
     wrapV: 1
     wrapW: 0
   nPOTScale: 0
->>>>>>>> Diego:Assets/_Main/PushTree/Diego/UI/Sprites/forest.png.meta
   lightmap: 0
   compressionQuality: 50
   spriteMode: 1
@@ -65,11 +54,7 @@ TextureImporter:
   alphaUsage: 1
   alphaIsTransparency: 1
   spriteTessellationDetail: -1
-<<<<<<<< HEAD:Assets/Luis/map.png.meta
-  textureType: 0
-========
   textureType: 8
->>>>>>>> Diego:Assets/_Main/PushTree/Diego/UI/Sprites/forest.png.meta
   textureShape: 1
   singleChannelComponent: 0
   flipbookRows: 1
@@ -78,16 +63,16 @@ TextureImporter:
   compressionQualitySet: 0
   textureFormatSet: 0
   ignorePngGamma: 0
-  applyGammaDecoding: 0
+  applyGammaDecoding: 1
   swizzle: 50462976
-  cookieLightType: 0
+  cookieLightType: 2
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -100,7 +85,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -113,7 +98,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
