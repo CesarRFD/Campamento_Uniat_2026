@@ -12,10 +12,10 @@ EditorBuildSettings:
     path: Assets/_Main/PushTree/Development/Scenes/Level_Blocking.unity
     guid: 14615fe8296d82c44be296caf7a47a26
   - enabled: 0
-    path: Assets/_Main/PushTree/Gael/Scene/MainMenu.unity
+    path: Assets/_Main/PushTree/Development/Scenes/MainMenu.unity
     guid: 5785bcdb8dc5dfa4ea9798e619f2f231
   - enabled: 0
-    path: Assets/_Main/PushTree/Gael/Scene/Credits.unity
+    path: Assets/_Main/PushTree/Development/Scenes/Credits.unity
     guid: 49f83d638efa0914d9d0014196bacc9c
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
