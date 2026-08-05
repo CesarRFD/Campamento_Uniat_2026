@@ -1402,6 +1402,7 @@ GameObject:
   - component: {fileID: 430086364}
   - component: {fileID: 430086363}
   - component: {fileID: 430086366}
+  - component: {fileID: 430086367}
   m_Layer: 5
   m_Name: SettingsButton
   m_TagString: Untagged
@@ -1535,6 +1536,22 @@ CanvasGroup:
   m_Interactable: 0
   m_BlocksRaycasts: 0
   m_IgnoreParentGroups: 0
+--- !u!114 &430086367
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 430086361}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f17fedde841e0142862615351ed3c55, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MainMenuButtonSounds
+  hoverSound: {fileID: 8300000, guid: b8708cf81efaae047885085313ca311d, type: 3}
+  clickSound: {fileID: 8300000, guid: 90f6aa2325155ff449607e60d5a57ab5, type: 3}
+  hoverVolume: 1
+  clickVolume: 1
 --- !u!1 &489367074
 GameObject:
   m_ObjectHideFlags: 0
@@ -1839,6 +1856,7 @@ GameObject:
   - component: {fileID: 798024417}
   - component: {fileID: 798024416}
   - component: {fileID: 798024415}
+  - component: {fileID: 798024418}
   m_Layer: 5
   m_Name: ExitButton (1)
   m_TagString: Untagged
@@ -1960,6 +1978,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 798024413}
   m_CullTransparentMesh: 1
+--- !u!114 &798024418
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 798024413}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f17fedde841e0142862615351ed3c55, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MainMenuButtonSounds
+  hoverSound: {fileID: 8300000, guid: b8708cf81efaae047885085313ca311d, type: 3}
+  clickSound: {fileID: 8300000, guid: 90f6aa2325155ff449607e60d5a57ab5, type: 3}
+  hoverVolume: 1
+  clickVolume: 1
 --- !u!1 &817809555
 GameObject:
   m_ObjectHideFlags: 0
@@ -2477,6 +2511,7 @@ GameObject:
   - component: {fileID: 988365894}
   - component: {fileID: 988365893}
   - component: {fileID: 988365896}
+  - component: {fileID: 988365897}
   m_Layer: 5
   m_Name: CreditsButton
   m_TagString: Untagged
@@ -2610,6 +2645,22 @@ CanvasGroup:
   m_Interactable: 0
   m_BlocksRaycasts: 0
   m_IgnoreParentGroups: 0
+--- !u!114 &988365897
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 988365891}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f17fedde841e0142862615351ed3c55, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MainMenuButtonSounds
+  hoverSound: {fileID: 8300000, guid: b8708cf81efaae047885085313ca311d, type: 3}
+  clickSound: {fileID: 8300000, guid: 90f6aa2325155ff449607e60d5a57ab5, type: 3}
+  hoverVolume: 1
+  clickVolume: 1
 --- !u!1 &1029239034
 GameObject:
   m_ObjectHideFlags: 0
@@ -2835,6 +2886,7 @@ GameObject:
   - component: {fileID: 1143130015}
   - component: {fileID: 1143130014}
   - component: {fileID: 1143130017}
+  - component: {fileID: 1143130018}
   m_Layer: 5
   m_Name: ExitButton
   m_TagString: Untagged
@@ -2968,6 +3020,22 @@ CanvasGroup:
   m_Interactable: 0
   m_BlocksRaycasts: 0
   m_IgnoreParentGroups: 0
+--- !u!114 &1143130018
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1143130012}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f17fedde841e0142862615351ed3c55, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MainMenuButtonSounds
+  hoverSound: {fileID: 8300000, guid: b8708cf81efaae047885085313ca311d, type: 3}
+  clickSound: {fileID: 8300000, guid: 90f6aa2325155ff449607e60d5a57ab5, type: 3}
+  hoverVolume: 1
+  clickVolume: 1
 --- !u!1 &1155416520
 GameObject:
   m_ObjectHideFlags: 0
@@ -3092,6 +3160,7 @@ GameObject:
   - component: {fileID: 1195320776}
   - component: {fileID: 1195320775}
   - component: {fileID: 1195320778}
+  - component: {fileID: 1195320779}
   m_Layer: 5
   m_Name: PlayButton
   m_TagString: Untagged
@@ -3225,6 +3294,22 @@ CanvasGroup:
   m_Interactable: 0
   m_BlocksRaycasts: 0
   m_IgnoreParentGroups: 0
+--- !u!114 &1195320779
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1195320773}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f17fedde841e0142862615351ed3c55, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MainMenuButtonSounds
+  hoverSound: {fileID: 8300000, guid: b8708cf81efaae047885085313ca311d, type: 3}
+  clickSound: {fileID: 8300000, guid: 90f6aa2325155ff449607e60d5a57ab5, type: 3}
+  hoverVolume: 1
+  clickVolume: 1
 --- !u!1 &1273931807
 GameObject:
   m_ObjectHideFlags: 0

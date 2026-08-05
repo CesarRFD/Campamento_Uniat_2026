@@ -519,6 +519,15 @@ MonoBehaviour:
   gameScene: Game
   creditsScene: Credits
   MainMenuScene: MainMenu
+  mainMenuPanel: {fileID: 0}
+  settingsPanel: {fileID: 0}
+  masterVolumeSlider: {fileID: 0}
+  resolutionDropdown: {fileID: 0}
+  openMainMenuFeedbacks: {fileID: 0}
+  playButtonCanvasGroup: {fileID: 0}
+  creditsButtonCanvasGroup: {fileID: 0}
+  settingsButtonCanvasGroup: {fileID: 0}
+  quitButtonCanvasGroup: {fileID: 0}
 --- !u!4 &817809557
 Transform:
   m_ObjectHideFlags: 0
@@ -683,6 +692,7 @@ GameObject:
   - component: {fileID: 1143130016}
   - component: {fileID: 1143130015}
   - component: {fileID: 1143130014}
+  - component: {fileID: 1143130017}
   m_Layer: 5
   m_Name: ExitButton
   m_TagString: Untagged
@@ -804,6 +814,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1143130012}
   m_CullTransparentMesh: 1
+--- !u!114 &1143130017
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1143130012}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f17fedde841e0142862615351ed3c55, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MainMenuButtonSounds
+  hoverSound: {fileID: 8300000, guid: b8708cf81efaae047885085313ca311d, type: 3}
+  clickSound: {fileID: 8300000, guid: 90f6aa2325155ff449607e60d5a57ab5, type: 3}
+  hoverVolume: 1
+  clickVolume: 1
 --- !u!1 &1591482375
 GameObject:
   m_ObjectHideFlags: 0
