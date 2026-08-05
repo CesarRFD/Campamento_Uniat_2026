@@ -4,6 +4,9 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using MoreMountains.Feedbacks;
+using System.Collections;
+using MoreMountains.Feedbacks;
+
 
 public class MainMenuController : MonoBehaviour
 {
@@ -28,14 +31,41 @@ public class MainMenuController : MonoBehaviour
     [SerializeField] private CanvasGroup settingsButtonCanvasGroup;
     [SerializeField] private CanvasGroup quitButtonCanvasGroup;
 
+    [Header("Loading Screen")]
+    [SerializeField] private GameObject loadingPanel;
+    [SerializeField] private CanvasGroup loadingCanvasGroup;
+    [SerializeField] private MMF_Player openLoadingFeedbacks;
+
+    [SerializeField, Min(0f)]
+    private float minimumLoadingTime = 0.75f;
+
+    private bool isLoading;
+
     private bool isAnimatingMainMenu;
 
-    private readonly List<Resolution> availableResolutions =
+    private readonly List<Resolution> availableResolutions =    
         new List<Resolution>();
 
     private bool isLoadingScene;
 
     private const string MasterVolumeKey = "MasterVolume";
+
+    private void Awake()
+    {
+        Time.timeScale = 1f;
+
+        if (loadingPanel != null)
+        {
+            loadingPanel.SetActive(false);
+        }
+
+        if (loadingCanvasGroup != null)
+        {
+            loadingCanvasGroup.alpha = 0f;
+            loadingCanvasGroup.interactable = false;
+            loadingCanvasGroup.blocksRaycasts = false;
+        }
+    }
 
     private void Start()
     {
@@ -92,10 +122,10 @@ public class MainMenuController : MonoBehaviour
 
     public void Play()
     {
-        if (isAnimatingMainMenu)
+        if (isAnimatingMainMenu || isLoading)
             return;
 
-        LoadScene(gameScene);
+        StartCoroutine(LoadGameScene());
     }
 
     public void Credits()
@@ -235,6 +265,38 @@ public class MainMenuController : MonoBehaviour
             selectedResolution.height,
             Screen.fullScreenMode
         );
+    }
+
+        private IEnumerator LoadGameScene()
+    {
+        isLoading = true;
+
+        loadingCanvasGroup.alpha = 0f;
+        loadingCanvasGroup.interactable = false;
+        loadingCanvasGroup.blocksRaycasts = true;
+
+        loadingPanel.SetActive(true);
+
+        if (openLoadingFeedbacks != null)
+        {
+            openLoadingFeedbacks.PlayFeedbacks();
+        }
+
+        AsyncOperation loadingOperation =
+            SceneManager.LoadSceneAsync(gameScene);
+
+        loadingOperation.allowSceneActivation = false;
+
+        float elapsedTime = 0f;
+
+        while (loadingOperation.progress < 0.9f ||
+            elapsedTime < minimumLoadingTime)
+        {
+            elapsedTime += Time.unscaledDeltaTime;
+            yield return null;
+        }
+
+        loadingOperation.allowSceneActivation = true;
     }
 
     private void LoadScene(string sceneName)
