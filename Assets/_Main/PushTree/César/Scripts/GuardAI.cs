@@ -59,6 +59,13 @@ using UnityEngine.AI;
         [Header("Combat")]
         [SerializeField] private Transform gunPosition;
 
+        [Header("Dialogue")]
+        [SerializeField] private float patrolDialogueCooldown = 8f;
+        private float _patrolDialogueTimer;
+        private EnemyDialogue _dialogue;
+        private FloatingText _floatingText;
+
+
         private NavMeshAgent _agent;
         private Rigidbody _rigidbody;
         private GuardState _currentState;
@@ -80,8 +87,15 @@ using UnityEngine.AI;
         private bool _hasSearchDestination;
         private bool _hasCurrentState;
 
+
         private void Awake()
         {
+            _dialogue = GetComponent<EnemyDialogue>();
+            _floatingText = GetComponentInChildren<FloatingText>();
+            
+            Debug.Log("Dialogue: " + _dialogue);
+            Debug.Log("FloatingText: " + _floatingText);
+
             _agent = GetComponent<NavMeshAgent>();
             _rigidbody = GetComponent<Rigidbody>();
 
@@ -161,14 +175,17 @@ using UnityEngine.AI;
 
                 case GuardState.Suspicion:
                     EnterSuspicion();
+                    _floatingText.Show(_dialogue.GetRandomLine(DialogueType.Suspicious));
                     break;
 
                 case GuardState.Combat:
                     EnterCombat();
+                    _floatingText.Show(_dialogue.GetRandomLine(DialogueType.Combat));
                     break;
 
                 case GuardState.Search:
                     EnterSearch();
+                    _floatingText.Show(_dialogue.GetRandomLine(DialogueType.Search));
                     break;
             }
         }
@@ -211,6 +228,20 @@ using UnityEngine.AI;
 
         private void UpdateWandering()
         {
+            _patrolDialogueTimer += Time.deltaTime;
+
+            if (_patrolDialogueTimer >= patrolDialogueCooldown)
+            {
+                _patrolDialogueTimer = 0f;
+
+                string line = _dialogue.GetRandomLine(DialogueType.Patrol);
+
+                if (!string.IsNullOrEmpty(line))
+                {
+                    _floatingText.Show(line);   
+                }
+            }
+
             if (CanSeePlayer(out float visibility))
             {
                 _lastKnownPlayerPosition = player.position;
