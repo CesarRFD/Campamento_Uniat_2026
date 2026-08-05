@@ -178,8 +178,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Volver
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: f0df5959ad2b3cb4e8de27d6ff2f4498, type: 2}
-  m_sharedMaterial: {fileID: 3300293719298518646, guid: f0df5959ad2b3cb4e8de27d6ff2f4498, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 171c021e77c38394dbf3d3cebbcb5130, type: 2}
+  m_sharedMaterial: {fileID: 3300293719298518646, guid: 171c021e77c38394dbf3d3cebbcb5130, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -513,7 +513,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 817809555}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ff32f1fc9c6fa9d4fbfef74bc400e50d, type: 3}
+  m_Script: {fileID: 11500000, guid: 1fedccdb58bc8ed48a203af71fd12797, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainMenu
   gameScene: Game
@@ -528,6 +528,10 @@ MonoBehaviour:
   creditsButtonCanvasGroup: {fileID: 0}
   settingsButtonCanvasGroup: {fileID: 0}
   quitButtonCanvasGroup: {fileID: 0}
+  loadingPanel: {fileID: 0}
+  loadingCanvasGroup: {fileID: 0}
+  openLoadingFeedbacks: {fileID: 0}
+  minimumLoadingTime: 0.75
 --- !u!4 &817809557
 Transform:
   m_ObjectHideFlags: 0
@@ -717,8 +721,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.05939584, y: 0.7672223}
   m_AnchorMax: {x: 0.05939584, y: 0.7672223}
-  m_AnchoredPosition: {x: -82.03934, y: -766}
-  m_SizeDelta: {x: 406.9109, y: 103.1636}
+  m_AnchoredPosition: {x: -32.75891, y: -735.65216}
+  m_SizeDelta: {x: 505.4717, y: 163.8593}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1143130014
 MonoBehaviour:
@@ -796,7 +800,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
+  m_Sprite: {fileID: 21300000, guid: 98cb62c71f1901340b66c7be5da86e08, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -889,8 +893,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: CREDITOS
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: f0df5959ad2b3cb4e8de27d6ff2f4498, type: 2}
-  m_sharedMaterial: {fileID: 3300293719298518646, guid: f0df5959ad2b3cb4e8de27d6ff2f4498, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 171c021e77c38394dbf3d3cebbcb5130, type: 2}
+  m_sharedMaterial: {fileID: 3300293719298518646, guid: 171c021e77c38394dbf3d3cebbcb5130, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
