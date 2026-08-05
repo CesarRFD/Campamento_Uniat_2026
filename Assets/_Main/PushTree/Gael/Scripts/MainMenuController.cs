@@ -3,6 +3,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using MoreMountains.Feedbacks;
 
 public class MainMenuController : MonoBehaviour
 {
@@ -20,6 +21,15 @@ public class MainMenuController : MonoBehaviour
     [SerializeField] private Slider masterVolumeSlider;
     [SerializeField] private TMP_Dropdown resolutionDropdown;
 
+    [Header("Main Menu Animation")]
+    [SerializeField] private MMF_Player openMainMenuFeedbacks;
+    [SerializeField] private CanvasGroup playButtonCanvasGroup;
+    [SerializeField] private CanvasGroup creditsButtonCanvasGroup;
+    [SerializeField] private CanvasGroup settingsButtonCanvasGroup;
+    [SerializeField] private CanvasGroup quitButtonCanvasGroup;
+
+    private bool isAnimatingMainMenu;
+
     private readonly List<Resolution> availableResolutions =
         new List<Resolution>();
 
@@ -29,18 +39,70 @@ public class MainMenuController : MonoBehaviour
 
     private void Start()
     {
+        Time.timeScale = 1f;
+
         ShowMainMenu();
         InitializeVolume();
         InitializeResolutions();
+
+        PlayMainMenuAnimation();
+    }
+
+    private void PlayMainMenuAnimation()
+    {
+        isAnimatingMainMenu = true;
+
+        PrepareButtonForAnimation(playButtonCanvasGroup);
+        PrepareButtonForAnimation(creditsButtonCanvasGroup);
+        PrepareButtonForAnimation(settingsButtonCanvasGroup);
+        PrepareButtonForAnimation(quitButtonCanvasGroup);
+
+        openMainMenuFeedbacks.PlayFeedbacks();
+    }
+
+    private void PrepareButtonForAnimation(CanvasGroup buttonCanvasGroup)
+    {
+        if (buttonCanvasGroup == null)
+            return;
+
+        buttonCanvasGroup.alpha = 0f;
+        buttonCanvasGroup.interactable = false;
+        buttonCanvasGroup.blocksRaycasts = false;
+    }
+
+    public void FinishOpeningMainMenu()
+    {
+        EnableButton(playButtonCanvasGroup);
+        EnableButton(creditsButtonCanvasGroup);
+        EnableButton(settingsButtonCanvasGroup);
+        EnableButton(quitButtonCanvasGroup);
+
+        isAnimatingMainMenu = false;
+    }
+
+    private void EnableButton(CanvasGroup buttonCanvasGroup)
+    {
+        if (buttonCanvasGroup == null)
+            return;
+
+        buttonCanvasGroup.alpha = 1f;
+        buttonCanvasGroup.interactable = true;
+        buttonCanvasGroup.blocksRaycasts = true;
     }
 
     public void Play()
     {
+        if (isAnimatingMainMenu)
+            return;
+
         LoadScene(gameScene);
     }
 
     public void Credits()
     {
+        if (isAnimatingMainMenu)
+            return;
+
         LoadScene(creditsScene);
     }
 
@@ -51,6 +113,9 @@ public class MainMenuController : MonoBehaviour
 
     public void OpenSettings()
     {
+        if (isAnimatingMainMenu)
+            return;
+
         mainMenuPanel.SetActive(false);
         settingsPanel.SetActive(true);
     }
@@ -59,10 +124,15 @@ public class MainMenuController : MonoBehaviour
     {
         settingsPanel.SetActive(false);
         mainMenuPanel.SetActive(true);
+
+        PlayMainMenuAnimation();
     }
 
     public void QuitGame()
     {
+        if (isAnimatingMainMenu)
+            return;
+
         Debug.Log("Quitting game...");
         Application.Quit();
     }
