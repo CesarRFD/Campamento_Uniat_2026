@@ -1,18 +1,18 @@
-using UnityEngine;
+/*using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 using System.Collections;
 
 public class TeleportTrigger : MonoBehaviour
 {
-    public Transform puntoDestino;
-    public string tagJugador = "Player";
+    [SerializeField] private Transform puntoDestino;
+    [SerializeField] private string tagJugador = "Player";
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag(tagJugador))
+        if (other.CompareTag("Player"))
         {
             other.transform.position = puntoDestino.position;
         }
     }
-}
+}*/

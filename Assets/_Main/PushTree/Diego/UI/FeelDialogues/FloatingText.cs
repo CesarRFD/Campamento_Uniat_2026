@@ -11,14 +11,20 @@ public class FloatingText : MonoBehaviour
     [Header("Typing")]
     [SerializeField] private float typingSpeed = 0.05f;
 
-    private Coroutine typingCoroutine;
+    public Coroutine typingCoroutine;
 
 
     public void Show(string message)
     {
         if (typingCoroutine != null)
+        {
             StopCoroutine(typingCoroutine);
+            typingCoroutine = null;
+        }
 
+        StopAllCoroutines();
+
+        feedbacks.StopFeedbacks();
         feedbacks.PlayFeedbacks();
 
         typingCoroutine = StartCoroutine(TypeText(message));
@@ -35,5 +41,7 @@ public class FloatingText : MonoBehaviour
 
             yield return new WaitForSeconds(typingSpeed);
         }
+
+        typingCoroutine = null;
     }
 }
