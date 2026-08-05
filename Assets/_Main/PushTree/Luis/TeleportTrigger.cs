@@ -5,14 +5,15 @@ using System.Collections;
 
 public class TeleportTrigger : MonoBehaviour
 {
-    [SerializeField] private Transform puntoDestino;
-    [SerializeField] private string tagJugador = "Player";
+    public Transform puntoDestino;
+    public string tagJugador = "Player";
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("Player"))
+        if (other.CompareTag(tagJugador))
         {
             other.transform.position = puntoDestino.position;
         }
     }
-}*/
+}
+*/
