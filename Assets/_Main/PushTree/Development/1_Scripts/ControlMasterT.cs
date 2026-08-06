@@ -1,4 +1,4 @@
-﻿namespace _Main.PushTree.Development.Scripts
+﻿namespace _Main.PushTree.Development._1_Scripts
 {
 using System;
 using UnityEngine;
@@ -90,7 +90,7 @@ public class ControlMasterT : MonoBehaviour
             }
         }
 
-        private bool HasKeyboardMouseActivity()
+        public bool HasKeyboardMouseActivity()
         {
             if (Keyboard.current != null &&
                 Keyboard.current.anyKey.wasPressedThisFrame)
@@ -125,7 +125,7 @@ public class ControlMasterT : MonoBehaviour
                 Mouse.current.backButton.wasPressedThisFrame;
         }
 
-        private bool HasGamepadActivity()
+        public bool HasGamepadActivity()
         {
             Gamepad gamepad = Gamepad.current;
 

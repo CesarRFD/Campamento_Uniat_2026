@@ -1,60 +1,44 @@
 namespace _Main.PushTree.Development._1_Scripts
 {
-using System.Collections;
-using TMPro;
 using UnityEngine;
-using UnityEngine.Serialization;
 
 public class UIButtons : MonoBehaviour
 {
-    [SerializeField, Min(0.01f)] private float fadeDuration = 0.5f;
+    [Header("Referencias")]
+    [SerializeField] private GameObject controlUi;
+    [SerializeField] private GameObject keyboardUi;
+    [SerializeField] private ControlMasterT controlMaster;
 
-    [SerializeField] private SpriteRenderer sr;
-    [SerializeField] private SpriteRenderer sr2;
-    private TextMeshProUGUI _txt;
-    private TextMeshProUGUI _txt2;
-    private Coroutine _fadeCoroutine;
-    private Coroutine _fadeCoroutine2;
-
-    private void Awake()
+    private void OnEnable()
     {
-        sr = GetComponent<SpriteRenderer>();
-        sr2 = GetComponent<SpriteRenderer>();
-        _txt = GetComponent<TextMeshProUGUI>();
-        _txt2 = GetComponent<TextMeshProUGUI>();
+        controlMaster.GamepadActivated += Control;
+        controlMaster.KeyboardMouseActivated += Keyboard;
     }
 
-    public void FadeOut1() => StartFade(sr, 0f, ref _fadeCoroutine);
-    public void FadeOut2() => StartFade(sr2, 0f, ref _fadeCoroutine2);
-    public void FadeIn1() => StartFade(sr, 1f, ref _fadeCoroutine);
-    public void FadeIn2() => StartFade(sr2, 1f, ref _fadeCoroutine2);
-
-    private void StartFade(SpriteRenderer sr, float alpha, ref Coroutine coroutine)
+    private void Start()
     {
-        if (coroutine != null)
-            StopCoroutine(coroutine);
-
-        coroutine = StartCoroutine(Fade(sr, alpha));
+        if (controlMaster.CurrentInputDevice == ControlMasterT.InputDeviceType.Gamepad)
+            Control();
+        else
+            Keyboard();
     }
 
-    private IEnumerator Fade(SpriteRenderer sr, float targetAlpha)
+    private void OnDisable()
     {
-        float initialAlpha = sr.color.a;
-
-        for (float time = 0f; time < fadeDuration; time += Time.deltaTime)
-        {
-            SetAlpha(sr, Mathf.Lerp(initialAlpha, targetAlpha, time / fadeDuration));
-            yield return null;
-        }
-
-        SetAlpha(sr, targetAlpha);
+        controlMaster.GamepadActivated -= Control;
+        controlMaster.KeyboardMouseActivated -= Keyboard;
     }
 
-    private void SetAlpha(SpriteRenderer sr, float alpha)
+    private void Keyboard()
     {
-        Color color = sr.color;
-        color.a = alpha;
-        sr.color = color;
+        controlUi.SetActive(false);
+        keyboardUi.SetActive(true);
+    }
+
+    private void Control()
+    {
+        controlUi.SetActive(true);
+        keyboardUi.SetActive(false);
     }
 }
 }

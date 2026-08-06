@@ -2,6 +2,7 @@
 {
 using System;
 using System.Collections;
+using _1_Scripts;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Serialization;
