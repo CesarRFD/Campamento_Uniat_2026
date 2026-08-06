@@ -7,13 +7,22 @@ EditorBuildSettings:
   m_Scenes:
   - enabled: 1
     path: Assets/_Main/PushTree/Gael/Scene/MainMenu.unity
-    guid: 5785bcdb8dc5dfa4ea9798e619f2f231
+    guid: d363895644db7e54899d7a951b0ba107
   - enabled: 1
-    path: Assets/_Main/PushTree/Gael/Scene/Credits.unity
-    guid: 49f83d638efa0914d9d0014196bacc9c
+    path: Assets/_Main/PushTree/Development/Scenes/Level_BlockingT.unity
+    guid: 55c24a0b5cd246544b865bf2711453a6
   - enabled: 1
     path: Assets/_Main/PushTree/Gael/Scene/PauseMenuTemplate.unity
-    guid: d5309f37a02aa4d47924d61f4c6e4e5b
+    guid: f11a8f54d5c9ac44fbbfd4d7643f4a57
+  - enabled: 1
+    path: Assets/_Main/PushTree/Gael/Scene/Credits.unity
+    guid: 18a739d5fc3f7c9418a0a529f3dfea0d
+  - enabled: 0
+    path: Assets/_Main/PushTree/Development/Scenes/MainMenuT.unity
+    guid: f537f7a9b0bf87e4a8d554415ec526e9
+  - enabled: 0
+    path: Assets/_Main/PushTree/Development/Scenes/CreditsT.unity
+    guid: 4f70f71ad3c8aca48848f495d9e3c26b
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0
