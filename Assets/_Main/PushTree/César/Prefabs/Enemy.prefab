@@ -466,19 +466,36 @@ MonoBehaviour:
   groups:
   - type: 0
     lines:
-    - 123
-    - 4321
-    - asdfas
-    - dfhg
+    - Quiero irme a casa...
+    - Es una terrible noche.
+    - "Se\xF1or protegeme..."
+    - Me da miedo la oscuridad.
+    - Siento escalofrios, sera mi imaginacion?
+    - Todo sea por la familia real...
   - type: 1
     lines:
-    - 
+    - Mmm?
+    - Quien anda ahi?
+    - Escuche algo...
+    - Respira... solo fue el viento.
+    - Que fue ese ruido?
+    - Si no lo escucho, no es real.
   - type: 2
     lines:
-    - 
+    - Muere bestia del mal!
+    - "Prueba la ira del se\xF1or!"
+    - Este es tu fin...
+    - Acabare contigo.
+    - Vil Vampiro, muere!
+    - Purificare tu alma.
   - type: 3
     lines:
-    - 
+    - No escaparas.
+    - Vuelve aqui!
+    - Vampiro cobarde...
+    - Moriras tarde o temprano.
+    - Te encontrare.
+    - Donde te metiste?!
 --- !u!1 &7042764439410102630
 GameObject:
   m_ObjectHideFlags: 0
@@ -1011,7 +1028,7 @@ MonoBehaviour:
         DebugActive: 0
         TargetTMPText: {fileID: 5883569566243878697}
         AlphaMode: 1
-        Duration: 1
+        Duration: 2
         InstantAlpha: 1
         Curve:
           MMTweenDefinitionType: 1
