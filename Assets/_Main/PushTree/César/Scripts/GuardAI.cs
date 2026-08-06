@@ -1,4 +1,4 @@
-namespace _Main.PushTree.César.Scripts.Test
+namespace _Main.PushTree.César.Scripts
 {
 using UnityEngine;
 using UnityEngine.AI;

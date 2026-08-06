@@ -58,6 +58,12 @@ using UnityEngine.AI;
 
         [Header("Combat")]
         [SerializeField] private Transform gunPosition;
+        
+        [Header("Dialogue")]
+        [SerializeField] private float patrolDialogueCooldown = 8f;
+        private float _patrolDialogueTimer;
+        private EnemyDialogue _dialogue;
+        private FloatingText _floatingText;
 
         private NavMeshAgent _agent;
         private GuardState _currentState;
@@ -151,14 +157,17 @@ using UnityEngine.AI;
 
                 case GuardState.Suspicion:
                     EnterSuspicion();
+                    _floatingText.Show(_dialogue.GetRandomLine(DialogueType.Suspicious));
                     break;
 
                 case GuardState.Combat:
                     EnterCombat();
+                    _floatingText.Show(_dialogue.GetRandomLine(DialogueType.Combat));
                     break;
 
                 case GuardState.Search:
                     EnterSearch();
+                    _floatingText.Show(_dialogue.GetRandomLine(DialogueType.Search));
                     break;
             }
         }
@@ -201,6 +210,20 @@ using UnityEngine.AI;
 
         private void UpdateWandering()
         {
+            _patrolDialogueTimer += Time.deltaTime;
+            
+                        if (_patrolDialogueTimer >= patrolDialogueCooldown)
+                        {
+                            _patrolDialogueTimer = 0f;
+            
+                            string line = _dialogue.GetRandomLine(DialogueType.Patrol);
+            
+                            if (!string.IsNullOrEmpty(line))
+                            {
+                                _floatingText.Show(line);   
+                            }
+                        }
+            
             if (CanSeePlayer(out float visibility))
             {
                 _lastKnownPlayerPosition = player.position;
