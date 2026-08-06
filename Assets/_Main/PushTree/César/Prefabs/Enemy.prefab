@@ -441,14 +441,15 @@ MonoBehaviour:
   attackDistance: 1.5
   attackCooldown: 1
   lostPlayerDelay: 1.5
+  gunPosition: {fileID: 4898288659275641242}
+  bulletPrefab: {fileID: 7054949927164437158, guid: bdccafe3c66076549b56c57a9a7bec49, type: 3}
   searchMovementSpeed: 2.5
   searchDuration: 6
   searchRadius: 4
   searchPointAttempts: 10
-  drawDebugGizmos: 1
-  bulletPrefab: {fileID: 7054949927164437158, guid: bdccafe3c66076549b56c57a9a7bec49, type: 3}
-  gunPosition: {fileID: 4898288659275641242}
+  dialogueCanvas: {fileID: 5740856442686720991}
   patrolDialogueCooldown: 8
+  drawDebugGizmos: 1
 --- !u!114 &3889964425072025034
 MonoBehaviour:
   m_ObjectHideFlags: 0
