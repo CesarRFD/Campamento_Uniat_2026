@@ -4,6 +4,8 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using MoreMountains.Feedbacks;
+using UnityEngine.InputSystem;
+
 
 
 public class PauseMenuController : MonoBehaviour
@@ -60,27 +62,36 @@ private void Start()
 }
 
     private void Update()
-{
-    bool pauseKeyPressed =
-        Input.GetKeyDown(KeyCode.Escape) ||
-        Input.GetKeyDown(KeyCode.Tab);
+    {
+        Keyboard keyboard = Keyboard.current;
 
-    if (!pauseKeyPressed || isTransitioning)
-        return;
+        if (keyboard == null)
+            return;
 
-    if (settingsPanel.activeSelf)
-    {
-        BackToPauseMenu();
+        bool pauseKeyPressed =
+            keyboard.escapeKey.wasPressedThisFrame ||
+            keyboard.tabKey.wasPressedThisFrame;
+
+        if (!pauseKeyPressed ||
+            isTransitioning ||
+            isChangingPanel)
+        {
+            return;
+        }
+
+        if (settingsPanel.activeSelf)
+        {
+            BackToPauseMenu();
+        }
+        else if (isPaused)
+        {
+            ResumeGame();
+        }
+        else
+        {
+            PauseGame();
+        }
     }
-    else if (isPaused)
-    {
-        ResumeGame();
-    }
-    else
-    {
-        PauseGame();
-    }
-}
 
    public void PauseGame()
 {
