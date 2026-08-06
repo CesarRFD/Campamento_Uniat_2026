@@ -1023,6 +1023,10 @@ PrefabInstance:
       value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 8079176030492707461, guid: b29c21e2c8e253f41ba2cea2d9066438, type: 3}
+      propertyPath: destinationTolerance
+      value: 0.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 8079176030492707461, guid: b29c21e2c8e253f41ba2cea2d9066438, type: 3}
       propertyPath: instantDetectionDistance
       value: 1
       objectReference: {fileID: 0}
@@ -3148,6 +3152,26 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 497169849656246931, guid: b29c21e2c8e253f41ba2cea2d9066438, type: 3}
+      propertyPath: m_Camera
+      value: 
+      objectReference: {fileID: 1270743046}
+    - target: {fileID: 3889964425072025034, guid: b29c21e2c8e253f41ba2cea2d9066438, type: 3}
+      propertyPath: 'groups.Array.data[0].lines.Array.data[0]'
+      value: Vamos a pistear wey
+      objectReference: {fileID: 0}
+    - target: {fileID: 3889964425072025034, guid: b29c21e2c8e253f41ba2cea2d9066438, type: 3}
+      propertyPath: 'groups.Array.data[1].lines.Array.data[0]'
+      value: Mmmm?
+      objectReference: {fileID: 0}
+    - target: {fileID: 3889964425072025034, guid: b29c21e2c8e253f41ba2cea2d9066438, type: 3}
+      propertyPath: 'groups.Array.data[2].lines.Array.data[0]'
+      value: Ya te cargo la verga wey
+      objectReference: {fileID: 0}
+    - target: {fileID: 3889964425072025034, guid: b29c21e2c8e253f41ba2cea2d9066438, type: 3}
+      propertyPath: 'groups.Array.data[3].lines.Array.data[0]'
+      value: Sal culero
+      objectReference: {fileID: 0}
     - target: {fileID: 5433700932043698780, guid: b29c21e2c8e253f41ba2cea2d9066438, type: 3}
       propertyPath: m_Name
       value: Enemy 2
@@ -3187,6 +3211,10 @@ PrefabInstance:
     - target: {fileID: 8079176030492707461, guid: b29c21e2c8e253f41ba2cea2d9066438, type: 3}
       propertyPath: combatMovementSpeed
       value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 8079176030492707461, guid: b29c21e2c8e253f41ba2cea2d9066438, type: 3}
+      propertyPath: destinationTolerance
+      value: 0.8
       objectReference: {fileID: 0}
     - target: {fileID: 8079176030492707461, guid: b29c21e2c8e253f41ba2cea2d9066438, type: 3}
       propertyPath: patrolPoints.Array.size
@@ -3899,6 +3927,10 @@ PrefabInstance:
     - target: {fileID: 8079176030492707461, guid: b29c21e2c8e253f41ba2cea2d9066438, type: 3}
       propertyPath: combatMovementSpeed
       value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 8079176030492707461, guid: b29c21e2c8e253f41ba2cea2d9066438, type: 3}
+      propertyPath: destinationTolerance
+      value: 0.8
       objectReference: {fileID: 0}
     - target: {fileID: 8079176030492707461, guid: b29c21e2c8e253f41ba2cea2d9066438, type: 3}
       propertyPath: patrolPoints.Array.size
@@ -5354,6 +5386,10 @@ PrefabInstance:
       value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 8079176030492707461, guid: b29c21e2c8e253f41ba2cea2d9066438, type: 3}
+      propertyPath: destinationTolerance
+      value: 0.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 8079176030492707461, guid: b29c21e2c8e253f41ba2cea2d9066438, type: 3}
       propertyPath: instantDetectionDistance
       value: 1
       objectReference: {fileID: 0}
@@ -5916,6 +5952,10 @@ PrefabInstance:
       value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 8079176030492707461, guid: b29c21e2c8e253f41ba2cea2d9066438, type: 3}
+      propertyPath: destinationTolerance
+      value: 0.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 8079176030492707461, guid: b29c21e2c8e253f41ba2cea2d9066438, type: 3}
       propertyPath: instantDetectionDistance
       value: 1
       objectReference: {fileID: 0}
@@ -6104,6 +6144,10 @@ PrefabInstance:
     - target: {fileID: 8079176030492707461, guid: b29c21e2c8e253f41ba2cea2d9066438, type: 3}
       propertyPath: combatMovementSpeed
       value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 8079176030492707461, guid: b29c21e2c8e253f41ba2cea2d9066438, type: 3}
+      propertyPath: destinationTolerance
+      value: 0.8
       objectReference: {fileID: 0}
     - target: {fileID: 8079176030492707461, guid: b29c21e2c8e253f41ba2cea2d9066438, type: 3}
       propertyPath: instantDetectionDistance
@@ -8066,6 +8110,26 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 497169849656246931, guid: b29c21e2c8e253f41ba2cea2d9066438, type: 3}
+      propertyPath: m_Camera
+      value: 
+      objectReference: {fileID: 1270743046}
+    - target: {fileID: 3889964425072025034, guid: b29c21e2c8e253f41ba2cea2d9066438, type: 3}
+      propertyPath: 'groups.Array.data[0].lines.Array.data[0]'
+      value: Vamos a pistear wey
+      objectReference: {fileID: 0}
+    - target: {fileID: 3889964425072025034, guid: b29c21e2c8e253f41ba2cea2d9066438, type: 3}
+      propertyPath: 'groups.Array.data[1].lines.Array.data[0]'
+      value: Mmmm?
+      objectReference: {fileID: 0}
+    - target: {fileID: 3889964425072025034, guid: b29c21e2c8e253f41ba2cea2d9066438, type: 3}
+      propertyPath: 'groups.Array.data[2].lines.Array.data[0]'
+      value: Ya te cargo la verga wey
+      objectReference: {fileID: 0}
+    - target: {fileID: 3889964425072025034, guid: b29c21e2c8e253f41ba2cea2d9066438, type: 3}
+      propertyPath: 'groups.Array.data[3].lines.Array.data[0]'
+      value: Sal culero
+      objectReference: {fileID: 0}
     - target: {fileID: 5433700932043698780, guid: b29c21e2c8e253f41ba2cea2d9066438, type: 3}
       propertyPath: m_Name
       value: Enemy 1
@@ -8105,6 +8169,10 @@ PrefabInstance:
     - target: {fileID: 8079176030492707461, guid: b29c21e2c8e253f41ba2cea2d9066438, type: 3}
       propertyPath: combatMovementSpeed
       value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 8079176030492707461, guid: b29c21e2c8e253f41ba2cea2d9066438, type: 3}
+      propertyPath: destinationTolerance
+      value: 0.8
       objectReference: {fileID: 0}
     - target: {fileID: 8079176030492707461, guid: b29c21e2c8e253f41ba2cea2d9066438, type: 3}
       propertyPath: patrolPoints.Array.size
@@ -9340,6 +9408,10 @@ PrefabInstance:
       value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 8079176030492707461, guid: b29c21e2c8e253f41ba2cea2d9066438, type: 3}
+      propertyPath: destinationTolerance
+      value: 0.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 8079176030492707461, guid: b29c21e2c8e253f41ba2cea2d9066438, type: 3}
       propertyPath: instantDetectionDistance
       value: 1
       objectReference: {fileID: 0}
@@ -9723,6 +9795,26 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 497169849656246931, guid: b29c21e2c8e253f41ba2cea2d9066438, type: 3}
+      propertyPath: m_Camera
+      value: 
+      objectReference: {fileID: 1270743046}
+    - target: {fileID: 3889964425072025034, guid: b29c21e2c8e253f41ba2cea2d9066438, type: 3}
+      propertyPath: 'groups.Array.data[0].lines.Array.data[0]'
+      value: Vamos a pistear wey
+      objectReference: {fileID: 0}
+    - target: {fileID: 3889964425072025034, guid: b29c21e2c8e253f41ba2cea2d9066438, type: 3}
+      propertyPath: 'groups.Array.data[1].lines.Array.data[0]'
+      value: Mmmm?
+      objectReference: {fileID: 0}
+    - target: {fileID: 3889964425072025034, guid: b29c21e2c8e253f41ba2cea2d9066438, type: 3}
+      propertyPath: 'groups.Array.data[2].lines.Array.data[0]'
+      value: Ya te cargo la verga wey
+      objectReference: {fileID: 0}
+    - target: {fileID: 3889964425072025034, guid: b29c21e2c8e253f41ba2cea2d9066438, type: 3}
+      propertyPath: 'groups.Array.data[3].lines.Array.data[0]'
+      value: Sal culero
+      objectReference: {fileID: 0}
     - target: {fileID: 5433700932043698780, guid: b29c21e2c8e253f41ba2cea2d9066438, type: 3}
       propertyPath: m_Name
       value: Enemy 5
@@ -9762,6 +9854,10 @@ PrefabInstance:
     - target: {fileID: 8079176030492707461, guid: b29c21e2c8e253f41ba2cea2d9066438, type: 3}
       propertyPath: combatMovementSpeed
       value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 8079176030492707461, guid: b29c21e2c8e253f41ba2cea2d9066438, type: 3}
+      propertyPath: destinationTolerance
+      value: 0.8
       objectReference: {fileID: 0}
     - target: {fileID: 8079176030492707461, guid: b29c21e2c8e253f41ba2cea2d9066438, type: 3}
       propertyPath: patrolPoints.Array.size

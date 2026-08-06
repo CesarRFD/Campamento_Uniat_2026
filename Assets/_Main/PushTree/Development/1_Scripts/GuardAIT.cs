@@ -85,8 +85,9 @@ using UnityEngine.AI;
         private bool _hasSearchDestination;
         private bool _hasCurrentState;
 
-        private void Awake()
-        {
+        private void Awake() {
+            _dialogue = GetComponent<EnemyDialogue>();
+            _floatingText = GetComponentInChildren<FloatingText>();
             _agent = GetComponent<NavMeshAgent>();
 
             if (visionOrigin == null)
