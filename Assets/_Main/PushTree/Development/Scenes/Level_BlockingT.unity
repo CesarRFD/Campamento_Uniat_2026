@@ -8274,8 +8274,7 @@ PrefabInstance:
       propertyPath: 'patrolPoints.Array.data[5]'
       value: 
       objectReference: {fileID: 1117526990}
-    m_RemovedComponents:
-    - {fileID: 9207762155832376124, guid: b29c21e2c8e253f41ba2cea2d9066438, type: 3}
+    m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
