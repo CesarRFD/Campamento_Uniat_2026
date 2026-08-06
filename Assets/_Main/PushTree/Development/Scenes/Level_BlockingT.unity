@@ -982,6 +982,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Enemy 3
       objectReference: {fileID: 0}
+    - target: {fileID: 7919614302445455772, guid: b29c21e2c8e253f41ba2cea2d9066438, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 7933299137048178034, guid: a9f670f4eae962b4683c35ae3d1db878, type: 3}
+    - target: {fileID: 8079176030492707461, guid: b29c21e2c8e253f41ba2cea2d9066438, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 3500254964591564527}
     - target: {fileID: 8607621030175172674, guid: b29c21e2c8e253f41ba2cea2d9066438, type: 3}
       propertyPath: player
       value: 
@@ -2036,7 +2044,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 389585996}
-  - component: {fileID: 389585995}
+  - component: {fileID: 389585997}
   m_Layer: 0
   m_Name: ControlMaster
   m_TagString: Untagged
@@ -2044,23 +2052,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &389585995
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 389585994}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8277ac7705d6478dbb32481e7ca1e1c0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: "Assembly-CSharp::_Main.PushTree.C\xE9sar.Scripts.ControlMaster"
-  initialInputDevice: 0
-  mouseMovementThreshold: 0.5
-  stickDeadZone: 0.2
-  analogChangeThreshold: 0.05
-  triggerDeadZone: 0.1
 --- !u!4 &389585996
 Transform:
   m_ObjectHideFlags: 0
@@ -2076,6 +2067,23 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &389585997
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 389585994}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 659bc5cd9eecb2649b652b399d732694, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Main.PushTree.Development.Scripts.ControlMasterT
+  initialInputDevice: 0
+  mouseMovementThreshold: 0.5
+  stickDeadZone: 0.2
+  analogChangeThreshold: 0.05
+  triggerDeadZone: 0.1
 --- !u!1 &397674615
 GameObject:
   m_ObjectHideFlags: 0
@@ -3049,8 +3057,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e7c15180ede54c5a8e02e45a3ef62d28, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Main.PushTree.Development.Scripts.DashTargetIndicator
-  dashForce: {fileID: 1123831696665006760}
-  playerDash: {fileID: 7063542158564689273}
+  dashForceT: {fileID: 0}
+  playerDashT: {fileID: 0}
   targetSpriteRenderer: {fileID: 735654570}
   heightOffset: 0.05
   hideDelay: 0
@@ -3108,6 +3116,26 @@ PrefabInstance:
       propertyPath: m_Name
       value: Enemy 2
       objectReference: {fileID: 0}
+    - target: {fileID: 7919614302445455772, guid: b29c21e2c8e253f41ba2cea2d9066438, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 7933299137048178034, guid: a9f670f4eae962b4683c35ae3d1db878, type: 3}
+    - target: {fileID: 8079176030492707461, guid: b29c21e2c8e253f41ba2cea2d9066438, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 3500254964591564527}
+    - target: {fileID: 8079176030492707461, guid: b29c21e2c8e253f41ba2cea2d9066438, type: 3}
+      propertyPath: patrolPoints.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8079176030492707461, guid: b29c21e2c8e253f41ba2cea2d9066438, type: 3}
+      propertyPath: 'patrolPoints.Array.data[0]'
+      value: 
+      objectReference: {fileID: 294636185}
+    - target: {fileID: 8079176030492707461, guid: b29c21e2c8e253f41ba2cea2d9066438, type: 3}
+      propertyPath: 'patrolPoints.Array.data[1]'
+      value: 
+      objectReference: {fileID: 1770099128}
     - target: {fileID: 8607621030175172674, guid: b29c21e2c8e253f41ba2cea2d9066438, type: 3}
       propertyPath: player
       value: 
@@ -3764,6 +3792,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Enemy 6
       objectReference: {fileID: 0}
+    - target: {fileID: 7919614302445455772, guid: b29c21e2c8e253f41ba2cea2d9066438, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 7933299137048178034, guid: a9f670f4eae962b4683c35ae3d1db878, type: 3}
+    - target: {fileID: 8079176030492707461, guid: b29c21e2c8e253f41ba2cea2d9066438, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 3500254964591564527}
     - target: {fileID: 8607621030175172674, guid: b29c21e2c8e253f41ba2cea2d9066438, type: 3}
       propertyPath: player
       value: 
@@ -5165,6 +5201,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Enemy 9
       objectReference: {fileID: 0}
+    - target: {fileID: 7919614302445455772, guid: b29c21e2c8e253f41ba2cea2d9066438, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 7933299137048178034, guid: a9f670f4eae962b4683c35ae3d1db878, type: 3}
+    - target: {fileID: 8079176030492707461, guid: b29c21e2c8e253f41ba2cea2d9066438, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 3500254964591564527}
     - target: {fileID: 8607621030175172674, guid: b29c21e2c8e253f41ba2cea2d9066438, type: 3}
       propertyPath: player
       value: 
@@ -5683,6 +5727,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Enemy 7
       objectReference: {fileID: 0}
+    - target: {fileID: 7919614302445455772, guid: b29c21e2c8e253f41ba2cea2d9066438, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 7933299137048178034, guid: a9f670f4eae962b4683c35ae3d1db878, type: 3}
+    - target: {fileID: 8079176030492707461, guid: b29c21e2c8e253f41ba2cea2d9066438, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 3500254964591564527}
     - target: {fileID: 8607621030175172674, guid: b29c21e2c8e253f41ba2cea2d9066438, type: 3}
       propertyPath: player
       value: 
@@ -5829,6 +5881,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Enemy 8
       objectReference: {fileID: 0}
+    - target: {fileID: 7919614302445455772, guid: b29c21e2c8e253f41ba2cea2d9066438, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 7933299137048178034, guid: a9f670f4eae962b4683c35ae3d1db878, type: 3}
+    - target: {fileID: 8079176030492707461, guid: b29c21e2c8e253f41ba2cea2d9066438, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 3500254964591564527}
     - target: {fileID: 8607621030175172674, guid: b29c21e2c8e253f41ba2cea2d9066438, type: 3}
       propertyPath: player
       value: 
@@ -7790,6 +7850,30 @@ PrefabInstance:
       propertyPath: m_Name
       value: Enemy 1
       objectReference: {fileID: 0}
+    - target: {fileID: 7919614302445455772, guid: b29c21e2c8e253f41ba2cea2d9066438, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 7933299137048178034, guid: a9f670f4eae962b4683c35ae3d1db878, type: 3}
+    - target: {fileID: 8079176030492707461, guid: b29c21e2c8e253f41ba2cea2d9066438, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 3500254964591564527}
+    - target: {fileID: 8079176030492707461, guid: b29c21e2c8e253f41ba2cea2d9066438, type: 3}
+      propertyPath: patrolPoints.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8079176030492707461, guid: b29c21e2c8e253f41ba2cea2d9066438, type: 3}
+      propertyPath: 'patrolPoints.Array.data[0]'
+      value: 
+      objectReference: {fileID: 1220670333}
+    - target: {fileID: 8079176030492707461, guid: b29c21e2c8e253f41ba2cea2d9066438, type: 3}
+      propertyPath: 'patrolPoints.Array.data[1]'
+      value: 
+      objectReference: {fileID: 661992961}
+    - target: {fileID: 8079176030492707461, guid: b29c21e2c8e253f41ba2cea2d9066438, type: 3}
+      propertyPath: 'patrolPoints.Array.data[2]'
+      value: 
+      objectReference: {fileID: 1117526990}
     - target: {fileID: 8607621030175172674, guid: b29c21e2c8e253f41ba2cea2d9066438, type: 3}
       propertyPath: player
       value: 
@@ -8963,6 +9047,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Enemy 4
       objectReference: {fileID: 0}
+    - target: {fileID: 7919614302445455772, guid: b29c21e2c8e253f41ba2cea2d9066438, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 7933299137048178034, guid: a9f670f4eae962b4683c35ae3d1db878, type: 3}
+    - target: {fileID: 8079176030492707461, guid: b29c21e2c8e253f41ba2cea2d9066438, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 3500254964591564527}
     - target: {fileID: 8607621030175172674, guid: b29c21e2c8e253f41ba2cea2d9066438, type: 3}
       propertyPath: player
       value: 
@@ -9347,6 +9439,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Enemy 5
       objectReference: {fileID: 0}
+    - target: {fileID: 7919614302445455772, guid: b29c21e2c8e253f41ba2cea2d9066438, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 7933299137048178034, guid: a9f670f4eae962b4683c35ae3d1db878, type: 3}
+    - target: {fileID: 8079176030492707461, guid: b29c21e2c8e253f41ba2cea2d9066438, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 3500254964591564527}
     - target: {fileID: 8607621030175172674, guid: b29c21e2c8e253f41ba2cea2d9066438, type: 3}
       propertyPath: player
       value: 
@@ -9452,22 +9552,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 651870005}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &5635902921802802
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 871274004590879100}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cb92ad256973404fbb2d7f5db0d25321, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: "Assembly-CSharp::PushTree.C\xE9sar.Scripts.DashEnemyDetector"
-  detectionRadius: 1.5
-  enemyLayer:
-    serializedVersion: 2
-    m_Bits: 8
 --- !u!114 &619565771257991340
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9524,10 +9608,11 @@ GameObject:
   - component: {fileID: 3168836015827218615}
   - component: {fileID: 7435583999498821892}
   - component: {fileID: 7027987290397243554}
-  - component: {fileID: 1467975189085460396}
-  - component: {fileID: 1123831696665006760}
-  - component: {fileID: 7063542158564689273}
-  - component: {fileID: 5635902921802802}
+  - component: {fileID: 7435583999498821898}
+  - component: {fileID: 7435583999498821897}
+  - component: {fileID: 7435583999498821896}
+  - component: {fileID: 7435583999498821895}
+  - component: {fileID: 7435583999498821894}
   - component: {fileID: 7435583999498821893}
   m_Layer: 6
   m_Name: Player
@@ -9536,42 +9621,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1123831696665006760
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 871274004590879100}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 29a08b247dbb7354a8496ec024a1c821, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DashForce
-  chargeSpeed: 3
-  powerLossDelay: 0
-  powerLossSpeed: 5
-  controlMaster: {fileID: 389585995}
-  forceBarAnimator: {fileID: 1221364776}
-  powerParameterName: Power
-  forceBarSpriteRenderer: {fileID: 1221364779}
-  hideDelay: 0
-  fadeInDuration: 0.15
-  fadeOutDuration: 0.01
-  startHidden: 1
---- !u!114 &1467975189085460396
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 871274004590879100}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 70476cecccd0da34eab5f44f9028c7bd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
-  moveSpeed: 1.5
 --- !u!23 &3168836015827218615
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -9697,26 +9746,6 @@ Rigidbody:
   m_Interpolate: 1
   m_Constraints: 116
   m_CollisionDetection: 2
---- !u!114 &7063542158564689273
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 871274004590879100}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b8f89c5ef3824ffd92b74de3af63e4ed, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: "Assembly-CSharp::PushTree.C\xE9sar.Scripts.PlayerDash"
-  playerCamera: {fileID: 1270743046}
-  controlMaster: {fileID: 389585995}
-  rightStickDeadZone: 0.2
-  minimumDashDistance: 3
-  maximumDashDistance: 7.5
-  dashSpeed: 75
-  arrivalDistance: 0.02
-  failedDashCooldown: 0.5
 --- !u!33 &7435583999498821891
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -9757,10 +9786,98 @@ MonoBehaviour:
   m_GameObject: {fileID: 871274004590879100}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b4fa070ac5cd4d00a7b863a5be046706, type: 3}
+  m_Script: {fileID: 11500000, guid: b3e57ae10202492448a38d6c0eeb01cb, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: "Assembly-CSharp::_Main.PushTree.C\xE9sar.Scripts.PlayerHealth"
-  sceneMaster: {fileID: 2067406251}
+  m_EditorClassIdentifier: Assembly-CSharp::_Main.PushTree.Development.Scripts.DashEnemyDetectorT
+  detectionRadius: 1.5
+  enemyLayer:
+    serializedVersion: 2
+    m_Bits: 8
+--- !u!114 &7435583999498821894
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 871274004590879100}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 238e74fba30803d46a5d3e597896b247, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Main.PushTree.Development.Scripts.DashForceT
+  chargeSpeed: 3
+  powerLossDelay: 0
+  powerLossSpeed: 0.5
+  controlMasterT: {fileID: 389585997}
+  forceBarAnimator: {fileID: 1221364776}
+  powerParameterName: Power
+  forceBarSpriteRenderer: {fileID: 1221364779}
+  hideDelay: 0.5
+  fadeInDuration: 0.15
+  fadeOutDuration: 0.3
+  startHidden: 1
+--- !u!114 &7435583999498821895
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 871274004590879100}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7d50a3882acfe2344a1c63fbebb30a5f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Main.PushTree.Development.Scripts.PlayerHealthT
+  sceneMasterT: {fileID: 2067406251}
+--- !u!114 &7435583999498821896
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 871274004590879100}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b3e57ae10202492448a38d6c0eeb01cb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Main.PushTree.Development.Scripts.DashEnemyDetectorT
+  detectionRadius: 1.5
+  enemyLayer:
+    serializedVersion: 2
+    m_Bits: 8
+--- !u!114 &7435583999498821897
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 871274004590879100}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be079dc1d0447a548a3e42b0f3ec164c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Main.PushTree.Development.Scripts.PlayerDashT
+  playerCamera: {fileID: 1270743046}
+  controlMasterT: {fileID: 389585997}
+  rightStickDeadZone: 0.2
+  minimumDashDistance: 1.5
+  maximumDashDistance: 7.5
+  dashSpeed: 75
+  arrivalDistance: 0.02
+  failedDashCooldown: 0.5
+--- !u!114 &7435583999498821898
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 871274004590879100}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 542f2ed086e98cc4e8e66a1f5467893d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Main.PushTree.Development.Scripts.PlayerMovementT
+  moveSpeed: 1.5
 --- !u!114 &9075647513527204346
 MonoBehaviour:
   m_ObjectHideFlags: 0

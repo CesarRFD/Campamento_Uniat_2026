@@ -214,12 +214,12 @@ GameObject:
   - component: {fileID: 2021664859841452597}
   - component: {fileID: 7919614302445455772}
   - component: {fileID: 7536714293866158701}
-  - component: {fileID: 417929792458766600}
-  - component: {fileID: 8607621030175172674}
+  - component: {fileID: 8234371819685561116}
+  - component: {fileID: 8079176030492707461}
   - component: {fileID: 65373025927357539}
   m_Layer: 3
   m_Name: Enemy
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -320,7 +320,7 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &417929792458766600
+--- !u!114 &8234371819685561116
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -329,11 +329,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 5433700932043698780}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fdc9d35acba54d979df27e7ff56563ed, type: 3}
+  m_Script: {fileID: 11500000, guid: 440403762689d104086d9db82f29b960, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: "Assembly-CSharp::PushTree.C\xE9sar.Scripts.EnemyDashTarget"
+  m_EditorClassIdentifier: Assembly-CSharp::_Main.PushTree.Development.Scripts.EnemyDashTargetT
   deathEffect: {fileID: 0}
---- !u!114 &8607621030175172674
+--- !u!114 &8079176030492707461
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -342,20 +342,15 @@ MonoBehaviour:
   m_GameObject: {fileID: 5433700932043698780}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 83ca9a437fd24ef40a63bb0562874c03, type: 3}
+  m_Script: {fileID: 11500000, guid: 8028d332240fffe4daa65375029cbf9d, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GuardAI
+  m_EditorClassIdentifier: Assembly-CSharp::_Main.PushTree.Development.Scripts.GuardAIT
   player: {fileID: 0}
   visionOrigin: {fileID: 261181028956099610}
-  patrolPoints:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  dialogue: {fileID: 0}
-  floatingText: {fileID: 0}
+  patrolPoints: []
   visionMask:
     serializedVersion: 2
-    m_Bits: 64
+    m_Bits: 8
   viewDistance: 10
   viewAngle: 90
   instantDetectionDistance: 2
@@ -375,8 +370,8 @@ MonoBehaviour:
   searchRadius: 4
   searchPointAttempts: 10
   drawDebugGizmos: 1
-  bulletPrefab: {fileID: 1033529104733527680}
-  gunPosition: {fileID: 0}
+  bulletPrefab: {fileID: 7054949927164437158, guid: bdccafe3c66076549b56c57a9a7bec49, type: 3}
+  gunPosition: {fileID: 4898288659275641242}
 --- !u!195 &65373025927357539
 NavMeshAgent:
   m_ObjectHideFlags: 0
