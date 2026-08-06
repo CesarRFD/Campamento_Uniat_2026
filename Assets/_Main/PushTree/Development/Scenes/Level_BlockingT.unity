@@ -1012,7 +1012,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8079176030492707461, guid: b29c21e2c8e253f41ba2cea2d9066438, type: 3}
       propertyPath: suspicionSpeed
-      value: 8
+      value: 7.05
       objectReference: {fileID: 0}
     - target: {fileID: 8079176030492707461, guid: b29c21e2c8e253f41ba2cea2d9066438, type: 3}
       propertyPath: visionMask.m_Bits
@@ -2881,7 +2881,7 @@ Transform:
   m_GameObject: {fileID: 661992960}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 13.58, y: 0, z: 9.44}
+  m_LocalPosition: {x: 13.58, y: -0.36, z: 9.44}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3202,7 +3202,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8079176030492707461, guid: b29c21e2c8e253f41ba2cea2d9066438, type: 3}
       propertyPath: suspicionSpeed
-      value: 8
+      value: 7.05
       objectReference: {fileID: 0}
     - target: {fileID: 8079176030492707461, guid: b29c21e2c8e253f41ba2cea2d9066438, type: 3}
       propertyPath: visionMask.m_Bits
@@ -3918,7 +3918,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8079176030492707461, guid: b29c21e2c8e253f41ba2cea2d9066438, type: 3}
       propertyPath: suspicionSpeed
-      value: 8
+      value: 7.05
       objectReference: {fileID: 0}
     - target: {fileID: 8079176030492707461, guid: b29c21e2c8e253f41ba2cea2d9066438, type: 3}
       propertyPath: visionMask.m_Bits
@@ -4039,7 +4039,7 @@ Transform:
   m_GameObject: {fileID: 1117526989}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 3.4300003, y: 0, z: 9.44}
+  m_LocalPosition: {x: 3.4300003, y: -0.36, z: 9.44}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -4932,7 +4932,7 @@ Transform:
   m_GameObject: {fileID: 1220670332}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 18.29, y: 0, z: 0}
+  m_LocalPosition: {x: 15.6, y: -0.36, z: 0.39}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -5375,7 +5375,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8079176030492707461, guid: b29c21e2c8e253f41ba2cea2d9066438, type: 3}
       propertyPath: suspicionSpeed
-      value: 8
+      value: 7.05
       objectReference: {fileID: 0}
     - target: {fileID: 8079176030492707461, guid: b29c21e2c8e253f41ba2cea2d9066438, type: 3}
       propertyPath: visionMask.m_Bits
@@ -5941,7 +5941,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8079176030492707461, guid: b29c21e2c8e253f41ba2cea2d9066438, type: 3}
       propertyPath: suspicionSpeed
-      value: 8
+      value: 7.05
       objectReference: {fileID: 0}
     - target: {fileID: 8079176030492707461, guid: b29c21e2c8e253f41ba2cea2d9066438, type: 3}
       propertyPath: visionMask.m_Bits
@@ -6135,7 +6135,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8079176030492707461, guid: b29c21e2c8e253f41ba2cea2d9066438, type: 3}
       propertyPath: suspicionSpeed
-      value: 8
+      value: 7.05
       objectReference: {fileID: 0}
     - target: {fileID: 8079176030492707461, guid: b29c21e2c8e253f41ba2cea2d9066438, type: 3}
       propertyPath: visionMask.m_Bits
@@ -8160,7 +8160,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8079176030492707461, guid: b29c21e2c8e253f41ba2cea2d9066438, type: 3}
       propertyPath: suspicionSpeed
-      value: 8
+      value: 7.05
       objectReference: {fileID: 0}
     - target: {fileID: 8079176030492707461, guid: b29c21e2c8e253f41ba2cea2d9066438, type: 3}
       propertyPath: visionMask.m_Bits
@@ -9397,7 +9397,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8079176030492707461, guid: b29c21e2c8e253f41ba2cea2d9066438, type: 3}
       propertyPath: suspicionSpeed
-      value: 8
+      value: 7.05
       objectReference: {fileID: 0}
     - target: {fileID: 8079176030492707461, guid: b29c21e2c8e253f41ba2cea2d9066438, type: 3}
       propertyPath: visionMask.m_Bits
@@ -9845,7 +9845,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8079176030492707461, guid: b29c21e2c8e253f41ba2cea2d9066438, type: 3}
       propertyPath: suspicionSpeed
-      value: 8
+      value: 7.05
       objectReference: {fileID: 0}
     - target: {fileID: 8079176030492707461, guid: b29c21e2c8e253f41ba2cea2d9066438, type: 3}
       propertyPath: visionMask.m_Bits
