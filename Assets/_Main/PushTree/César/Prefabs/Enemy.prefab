@@ -351,8 +351,6 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
-  dialogue: {fileID: 0}
-  floatingText: {fileID: 0}
   visionMask:
     serializedVersion: 2
     m_Bits: 64
@@ -377,6 +375,7 @@ MonoBehaviour:
   drawDebugGizmos: 1
   bulletPrefab: {fileID: 1033529104733527680}
   gunPosition: {fileID: 0}
+  patrolDialogueCooldown: 8
 --- !u!195 &65373025927357539
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -444,6 +443,7 @@ GameObject:
   - component: {fileID: 758681235713807916}
   - component: {fileID: 4918451920829089015}
   - component: {fileID: 4282141554010444105}
+  - component: {fileID: 4305541936716351787}
   m_Layer: 3
   m_Name: Canvas
   m_TagString: Untagged
@@ -1479,6 +1479,21 @@ MonoBehaviour:
           m_PostInfinity: 2
           m_RotationOrder: 4
         AllowAdditivePlays: 0
+--- !u!114 &4305541936716351787
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8681336552617000314}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f175f4cb85b3a2347840d4dfe3d8cfdc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FloatingText
+  text: {fileID: 5883569566243878697}
+  feedbacks: {fileID: 4282141554010444105}
+  typingSpeed: 0.05
 --- !u!1 &8760045254583387293
 GameObject:
   m_ObjectHideFlags: 0

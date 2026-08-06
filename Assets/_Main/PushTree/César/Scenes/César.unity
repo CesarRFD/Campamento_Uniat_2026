@@ -395,37 +395,17 @@ MonoBehaviour:
       m_PostInfinity: 2
       m_RotationOrder: 4
   CustomBlends: {fileID: 0}
---- !u!1 &406034702 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 8681336552617000314, guid: b29c21e2c8e253f41ba2cea2d9066438, type: 3}
-  m_PrefabInstance: {fileID: 6387985664160841199}
-  m_PrefabAsset: {fileID: 0}
 --- !u!114 &406034703 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 4282141554010444105, guid: b29c21e2c8e253f41ba2cea2d9066438, type: 3}
   m_PrefabInstance: {fileID: 6387985664160841199}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 406034702}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6da43522623d4704e979466dc7650b65, type: 3}
   m_Name: 
   m_EditorClassIdentifier: MoreMountains.Tools::MoreMountains.Feedbacks.MMF_Player
---- !u!114 &406034708
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 406034702}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f175f4cb85b3a2347840d4dfe3d8cfdc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FloatingText
-  text: {fileID: 221607157}
-  feedbacks: {fileID: 406034703}
-  typingSpeed: 0.05
 --- !u!1 &547806404 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5433700932043698780, guid: b29c21e2c8e253f41ba2cea2d9066438, type: 3}
@@ -766,7 +746,7 @@ MonoBehaviour:
   m_OverrideVoxelSize: 0
   m_VoxelSize: 0.16666667
   m_MinRegionArea: 2
-  m_NavMeshData: {fileID: 23800000, guid: d8692837d9b740544a11e5ade5e51c91, type: 2}
+  m_NavMeshData: {fileID: 23800000, guid: b1418e88d450a374aa9b71cac8556840, type: 2}
   m_BuildHeightMesh: 0
 --- !u!64 &1713910555
 MeshCollider:
@@ -2645,9 +2625,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 5433700932043698780, guid: b29c21e2c8e253f41ba2cea2d9066438, type: 3}
       insertIndex: -1
       addedObject: {fileID: 547806420}
-    - targetCorrespondingSourceObject: {fileID: 8681336552617000314, guid: b29c21e2c8e253f41ba2cea2d9066438, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 406034708}
   m_SourcePrefab: {fileID: 100100000, guid: b29c21e2c8e253f41ba2cea2d9066438, type: 3}
 --- !u!1 &8382368558798325200
 GameObject:
