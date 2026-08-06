@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class TeleportTrigger : MonoBehaviour
+public class TeleportTrigger2 : MonoBehaviour
 {
 
 
