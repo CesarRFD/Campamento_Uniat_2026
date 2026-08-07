@@ -1,6 +1,6 @@
-using UnityEngine;
+/*using UnityEngine;
 
-public class TeleportTrigger2 : MonoBehaviour
+public class TeleportTrigger : MonoBehaviour
 {
 
 
@@ -16,4 +16,4 @@ public class TeleportTrigger2 : MonoBehaviour
             other.transform.position = puntoDestino.position;
         }
     }
-}
+}*/
