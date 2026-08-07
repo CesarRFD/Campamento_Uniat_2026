@@ -39,7 +39,7 @@ MonoBehaviour:
     - line: '|   productName: Campamento_Uniat_2026'
     - line: '|   defaultCursor: {fileID: 2800000, guid: 7d7f375eb9cacbd49b0b93a0014aca97,
         type: 3}'
-    - line: '|   cursorHotspot: {x: 0, y: 0}'
+    - line: '|   cursorHotspot: {x: 64, y: 64}'
     - line: '|   m_SplashScreenBackgroundColor: {r: 0.13725491, g: 0.12156863, b:
         0.1254902, a: 1}'
     - line: '|   m_ShowUnitySplashScreen: 1'
