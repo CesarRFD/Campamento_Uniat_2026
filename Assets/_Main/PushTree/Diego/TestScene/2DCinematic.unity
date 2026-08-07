@@ -178,8 +178,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: ...
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 171c021e77c38394dbf3d3cebbcb5130, type: 2}
-  m_sharedMaterial: {fileID: 3300293719298518646, guid: 171c021e77c38394dbf3d3cebbcb5130, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: f0df5959ad2b3cb4e8de27d6ff2f4498, type: 2}
+  m_sharedMaterial: {fileID: 3300293719298518646, guid: f0df5959ad2b3cb4e8de27d6ff2f4498, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -894,7 +894,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 712abd124038fba4cb9d7dae19039d5f, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 1
+  m_Volume: 0.722
   m_Pitch: 1
   Loop: 0
   Mute: 0
@@ -1241,17 +1241,121 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 366309552}
     - target: {fileID: 3433745845205372247, guid: a438acb1b05bdcd4c980d9310355cba8, type: 3}
+      propertyPath: aSize.x
+      value: 60
+      objectReference: {fileID: 0}
+    - target: {fileID: 3433745845205372247, guid: a438acb1b05bdcd4c980d9310355cba8, type: 3}
+      propertyPath: aSize.y
+      value: 60
+      objectReference: {fileID: 0}
+    - target: {fileID: 3433745845205372247, guid: a438acb1b05bdcd4c980d9310355cba8, type: 3}
+      propertyPath: aSprite
+      value: 
+      objectReference: {fileID: -2116297120, guid: a144afaa59fb39f419200f24fa71a974, type: 3}
+    - target: {fileID: 3433745845205372247, guid: a438acb1b05bdcd4c980d9310355cba8, type: 3}
       propertyPath: imageUI
       value: 
       objectReference: {fileID: 2080923397}
+    - target: {fileID: 3433745845205372247, guid: a438acb1b05bdcd4c980d9310355cba8, type: 3}
+      propertyPath: typeSfx
+      value: 
+      objectReference: {fileID: 8300000, guid: f8fdae2689b573644b52b606fdfa8e95, type: 3}
+    - target: {fileID: 3433745845205372247, guid: a438acb1b05bdcd4c980d9310355cba8, type: 3}
+      propertyPath: audioSource
+      value: 
+      objectReference: {fileID: 42789240807080025}
     - target: {fileID: 3433745845205372247, guid: a438acb1b05bdcd4c980d9310355cba8, type: 3}
       propertyPath: blackScreen
       value: 
       objectReference: {fileID: 646267564}
     - target: {fileID: 3433745845205372247, guid: a438acb1b05bdcd4c980d9310355cba8, type: 3}
+      propertyPath: continueSfx
+      value: 
+      objectReference: {fileID: 8300000, guid: ab79fddac18cdc6418d34d6ec39c123d, type: 3}
+    - target: {fileID: 3433745845205372247, guid: a438acb1b05bdcd4c980d9310355cba8, type: 3}
+      propertyPath: spaceSize.y
+      value: 60
+      objectReference: {fileID: 0}
+    - target: {fileID: 3433745845205372247, guid: a438acb1b05bdcd4c980d9310355cba8, type: 3}
+      propertyPath: spaceSprite
+      value: 
+      objectReference: {fileID: 1716875757, guid: a2329de5406feb5479520c797d5cc655, type: 3}
+    - target: {fileID: 3433745845205372247, guid: a438acb1b05bdcd4c980d9310355cba8, type: 3}
       propertyPath: continueImage
       value: 
       objectReference: {fileID: 765457824}
+    - target: {fileID: 3433745845205372247, guid: a438acb1b05bdcd4c980d9310355cba8, type: 3}
+      propertyPath: nextSceneName
+      value: Level_BlockingT
+      objectReference: {fileID: 0}
+    - target: {fileID: 3433745845205372247, guid: a438acb1b05bdcd4c980d9310355cba8, type: 3}
+      propertyPath: typeSfxVolume
+      value: 0.405
+      objectReference: {fileID: 0}
+    - target: {fileID: 3433745845205372247, guid: a438acb1b05bdcd4c980d9310355cba8, type: 3}
+      propertyPath: continueSfxPitch
+      value: 0.768
+      objectReference: {fileID: 0}
+    - target: {fileID: 3433745845205372247, guid: a438acb1b05bdcd4c980d9310355cba8, type: 3}
+      propertyPath: typeSfxBasePitch
+      value: 0.802
+      objectReference: {fileID: 0}
+    - target: {fileID: 3433745845205372247, guid: a438acb1b05bdcd4c980d9310355cba8, type: 3}
+      propertyPath: continueSfxVolume
+      value: 0.568
+      objectReference: {fileID: 0}
+    - target: {fileID: 3433745845205372247, guid: a438acb1b05bdcd4c980d9310355cba8, type: 3}
+      propertyPath: frames.Array.size
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 3433745845205372247, guid: a438acb1b05bdcd4c980d9310355cba8, type: 3}
+      propertyPath: frames.Array.data[0].image
+      value: 
+      objectReference: {fileID: 21300000, guid: d66e5a39b464a7e489be66ecfcace951, type: 3}
+    - target: {fileID: 3433745845205372247, guid: a438acb1b05bdcd4c980d9310355cba8, type: 3}
+      propertyPath: frames.Array.data[1].image
+      value: 
+      objectReference: {fileID: 21300000, guid: 2a44fd77b8b521d43aa29ecb08515ec5, type: 3}
+    - target: {fileID: 3433745845205372247, guid: a438acb1b05bdcd4c980d9310355cba8, type: 3}
+      propertyPath: frames.Array.data[2].image
+      value: 
+      objectReference: {fileID: 21300000, guid: 733c31a1c4e91d448abe8ed4680f6753, type: 3}
+    - target: {fileID: 3433745845205372247, guid: a438acb1b05bdcd4c980d9310355cba8, type: 3}
+      propertyPath: frames.Array.data[3].image
+      value: 
+      objectReference: {fileID: 21300000, guid: cbbaf7e99f45f3348b0f7bd1b6775fbc, type: 3}
+    - target: {fileID: 3433745845205372247, guid: a438acb1b05bdcd4c980d9310355cba8, type: 3}
+      propertyPath: frames.Array.data[4].image
+      value: 
+      objectReference: {fileID: 21300000, guid: 27fab9d9bae94be4e9fecc8db2a972b3, type: 3}
+    - target: {fileID: 3433745845205372247, guid: a438acb1b05bdcd4c980d9310355cba8, type: 3}
+      propertyPath: frames.Array.data[5].image
+      value: 
+      objectReference: {fileID: 21300000, guid: 56a5191ff87948d46afc5c23103543eb, type: 3}
+    - target: {fileID: 3433745845205372247, guid: a438acb1b05bdcd4c980d9310355cba8, type: 3}
+      propertyPath: frames.Array.data[0].message
+      value: '"Parece que este es el lugar, espero que haya valido la pena."'
+      objectReference: {fileID: 0}
+    - target: {fileID: 3433745845205372247, guid: a438acb1b05bdcd4c980d9310355cba8, type: 3}
+      propertyPath: frames.Array.data[1].message
+      value: '"Llevo tanto tiempo buscando... pero que es este mal presentimiento?"'
+      objectReference: {fileID: 0}
+    - target: {fileID: 3433745845205372247, guid: a438acb1b05bdcd4c980d9310355cba8, type: 3}
+      propertyPath: frames.Array.data[2].message
+      value: '"Esos desgraciados nos separaron, pero lamentarme no sirve de nada."'
+      objectReference: {fileID: 0}
+    - target: {fileID: 3433745845205372247, guid: a438acb1b05bdcd4c980d9310355cba8, type: 3}
+      propertyPath: frames.Array.data[3].message
+      value: '"Solo quiero que todo sea como era antes..."'
+      objectReference: {fileID: 0}
+    - target: {fileID: 3433745845205372247, guid: a438acb1b05bdcd4c980d9310355cba8, type: 3}
+      propertyPath: frames.Array.data[4].message
+      value: '"...!"'
+      objectReference: {fileID: 0}
+    - target: {fileID: 3433745845205372247, guid: a438acb1b05bdcd4c980d9310355cba8, type: 3}
+      propertyPath: frames.Array.data[5].message
+      value: '"Ya... fue suficiente... matare a todos y cada uno de ustedes malditos!"'
+      objectReference: {fileID: 0}
     - target: {fileID: 7972832419772415060, guid: a438acb1b05bdcd4c980d9310355cba8, type: 3}
       propertyPath: m_LocalPosition.x
       value: 985.6457
@@ -1297,6 +1401,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a438acb1b05bdcd4c980d9310355cba8, type: 3}
+--- !u!82 &42789240807080025 stripped
+AudioSource:
+  m_CorrespondingSourceObject: {fileID: 1086589552958236891, guid: a438acb1b05bdcd4c980d9310355cba8, type: 3}
+  m_PrefabInstance: {fileID: 42789240807080024}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
