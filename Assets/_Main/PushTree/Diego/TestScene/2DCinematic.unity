@@ -153,7 +153,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -319}
+  m_AnchoredPosition: {x: 0, y: -342}
   m_SizeDelta: {x: 838.6788, y: 177.96082}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &366309552
@@ -178,8 +178,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: ...
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: f0df5959ad2b3cb4e8de27d6ff2f4498, type: 2}
-  m_sharedMaterial: {fileID: 3300293719298518646, guid: f0df5959ad2b3cb4e8de27d6ff2f4498, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 171c021e77c38394dbf3d3cebbcb5130, type: 2}
+  m_sharedMaterial: {fileID: 3300293719298518646, guid: 171c021e77c38394dbf3d3cebbcb5130, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -502,7 +502,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0}
   m_AnchorMax: {x: 1, y: 0}
-  m_AnchoredPosition: {x: -206.75232, y: 79}
+  m_AnchoredPosition: {x: -194, y: 79}
   m_SizeDelta: {x: 96.4981, y: 75}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &765457824
@@ -864,189 +864,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-<<<<<<< HEAD
-=======
---- !u!1 &1460295541
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1460295543}
-  - component: {fileID: 1460295542}
-  - component: {fileID: 1460295544}
-  m_Layer: 0
-  m_Name: CinematicController
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1460295542
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1460295541}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7627c3308fb987840b2b4940bea29430, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CinematicText
-  textUI: {fileID: 366309552}
-  imageUI: {fileID: 2080923397}
-  blackScreen: {fileID: 646267564}
-  frames:
-  - image: {fileID: 21300000, guid: d66e5a39b464a7e489be66ecfcace951, type: 3}
-    message: '"Todo me guia hacia ese lugar... pero que es este mal presentimiento?"'
-  - image: {fileID: 21300000, guid: 2a44fd77b8b521d43aa29ecb08515ec5, type: 3}
-    message: '"Debo encontrarla, llevo tanto tiempo buscando."'
-  - image: {fileID: 21300000, guid: 733c31a1c4e91d448abe8ed4680f6753, type: 3}
-    message: '"Esos desgraciados nos separaron, solo queriamos vivir en paz."'
-  - image: {fileID: 21300000, guid: cbbaf7e99f45f3348b0f7bd1b6775fbc, type: 3}
-    message: '"No importa... yo solo quiero volver a como era antes."'
-  - image: {fileID: 21300000, guid: 27fab9d9bae94be4e9fecc8db2a972b3, type: 3}
-    message: '"...!"'
-  - image: {fileID: 21300000, guid: 56a5191ff87948d46afc5c23103543eb, type: 3}
-    message: '"Ya... fue suficiente... los matare a todos y cada uno de ustedes malditos!"'
-  letterDelay: 0.08
-  continueKey: 32
-  controllerContinueKey: 330
-  fadeSpeed: 1
-  textFadeDuration: 0.4
-  continueImage: {fileID: 765457824}
-  spaceSprite: {fileID: 1716875757, guid: a2329de5406feb5479520c797d5cc655, type: 3}
-  aSprite: {fileID: -2116297120, guid: a144afaa59fb39f419200f24fa71a974, type: 3}
-  spaceSize: {x: 120, y: 60}
-  aSize: {x: 60, y: 60}
-  resizeDuration: 0.2
-  audioSource: {fileID: 1460295544}
-  typeSfx: {fileID: 8300000, guid: f8fdae2689b573644b52b606fdfa8e95, type: 3}
-  typeSfxBasePitch: 0.494
-  typeSfxPitchVariance: 0.22
-  typeSfxVolume: 0.356
-  skipTypeSfxOnSpaces: 1
-  continueSfx: {fileID: 8300000, guid: ab79fddac18cdc6418d34d6ec39c123d, type: 3}
-  continueSfxPitch: 0.785
-  continueSfxVolume: 0.671
-  nextSceneName: Level_BlockingT
-  finalFadeSpeed: 1
---- !u!4 &1460295543
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1460295541}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 985.6457, y: 590.34375, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!82 &1460295544
-AudioSource:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1460295541}
-  m_Enabled: 1
-  serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 0}
-  m_PlayOnAwake: 1
-  m_Volume: 1
-  m_Pitch: 1
-  Loop: 0
-  Mute: 0
-  Spatialize: 0
-  SpatializePostEffects: 0
-  Priority: 128
-  DopplerLevel: 1
-  MinDistance: 1
-  MaxDistance: 500
-  Pan2D: 0
-  rolloffMode: 0
-  BypassEffects: 0
-  BypassListenerEffects: 0
-  BypassReverbZones: 0
-  rolloffCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 1
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  panLevelCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  spreadCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  reverbZoneMixCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
->>>>>>> parent of abd585e (cinematicas fixeadas!!!!)
 --- !u!1 &1529423846
 GameObject:
   m_ObjectHideFlags: 0
