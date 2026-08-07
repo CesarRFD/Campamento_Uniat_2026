@@ -149,7 +149,7 @@ TextureImporter:
         width: 65
         height: 309
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -158,6 +158,116 @@ TextureImporter:
       bones: []
       spriteID: 19c5571bbb4faaf4d8f3e09ad242d2b5
       internalID: -2083367446
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nightcrawler_prota_3
+      rect:
+        serializedVersion: 2
+        x: 157
+        y: 750
+        width: 137
+        height: 139
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2230be08d9b7a7e49a6ecb676ad63b50
+      internalID: -1592927732
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nightcrawler_prota_4
+      rect:
+        serializedVersion: 2
+        x: 158
+        y: 562
+        width: 137
+        height: 139
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 843ae0366bade8945b39799ece62d12c
+      internalID: 192025339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nightcrawler_prota_5
+      rect:
+        serializedVersion: 2
+        x: 465
+        y: 78
+        width: 162
+        height: 221
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8ac642b2e6c43174abecf84573bd35ba
+      internalID: 485166643
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nightcrawler_prota_6
+      rect:
+        serializedVersion: 2
+        x: 158
+        y: 271
+        width: 137
+        height: 252
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2b905de24b2954141818cb306d0021cf
+      internalID: -1190235987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nightcrawler_prota_7
+      rect:
+        serializedVersion: 2
+        x: 821
+        y: 741
+        width: 273
+        height: 337
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e370daeea51d0be42b0bb35a2ddcce4b
+      internalID: 1543355956
       vertices: []
       indices: 
       edges: []
@@ -179,6 +289,11 @@ TextureImporter:
       Nightcrawler_prota_0: 4536936
       Nightcrawler_prota_1: 576690610
       Nightcrawler_prota_2: -2083367446
+      Nightcrawler_prota_3: -1592927732
+      Nightcrawler_prota_4: 192025339
+      Nightcrawler_prota_5: 485166643
+      Nightcrawler_prota_6: -1190235987
+      Nightcrawler_prota_7: 1543355956
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
