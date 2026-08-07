@@ -153,7 +153,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -319}
+  m_AnchoredPosition: {x: 0, y: -342}
   m_SizeDelta: {x: 838.6788, y: 177.96082}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &366309552
@@ -178,8 +178,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: ...
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: f0df5959ad2b3cb4e8de27d6ff2f4498, type: 2}
-  m_sharedMaterial: {fileID: 3300293719298518646, guid: f0df5959ad2b3cb4e8de27d6ff2f4498, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 171c021e77c38394dbf3d3cebbcb5130, type: 2}
+  m_sharedMaterial: {fileID: 3300293719298518646, guid: 171c021e77c38394dbf3d3cebbcb5130, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -502,7 +502,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0}
   m_AnchorMax: {x: 1, y: 0}
-  m_AnchoredPosition: {x: -206.75232, y: 79}
+  m_AnchoredPosition: {x: -194, y: 79}
   m_SizeDelta: {x: 96.4981, y: 75}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &765457824
@@ -891,7 +891,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 1460295541}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7627c3308fb987840b2b4940bea29430, type: 3}
+  m_Script: {fileID: 11500000, guid: dd2d086772f829b41adfd271665fd2f7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CinematicText
   textUI: {fileID: 366309552}
@@ -899,21 +899,21 @@ MonoBehaviour:
   blackScreen: {fileID: 646267564}
   frames:
   - image: {fileID: 21300000, guid: d66e5a39b464a7e489be66ecfcace951, type: 3}
-    message: '"Todo me guia hacia ese lugar... pero que es este mal presentimiento?"'
+    message: '"Parece que este es el lugar, espero que haya valido la pena."'
   - image: {fileID: 21300000, guid: 2a44fd77b8b521d43aa29ecb08515ec5, type: 3}
-    message: '"Debo encontrarla, llevo tanto tiempo buscando."'
+    message: '"Llevo tanto tiempo buscando... pero que es este mal presentimiento?"'
   - image: {fileID: 21300000, guid: 733c31a1c4e91d448abe8ed4680f6753, type: 3}
-    message: '"Esos desgraciados nos separaron, solo queriamos vivir en paz."'
+    message: '"Esos desgraciados nos separaron, pero lamentarme no sirve de nada."'
   - image: {fileID: 21300000, guid: cbbaf7e99f45f3348b0f7bd1b6775fbc, type: 3}
-    message: '"No importa... yo solo quiero volver a como era antes."'
+    message: '"Solo quiero que todo sea como era antes..."'
   - image: {fileID: 21300000, guid: 27fab9d9bae94be4e9fecc8db2a972b3, type: 3}
     message: '"...!"'
   - image: {fileID: 21300000, guid: 56a5191ff87948d46afc5c23103543eb, type: 3}
-    message: '"Ya... fue suficiente... los matare a todos y cada uno de ustedes malditos!"'
-  letterDelay: 0.08
+    message: '"Ya... fue suficiente... matare a todos y cada uno de ustedes malditos!"'
+  letterDelay: 0.05
   continueKey: 32
   controllerContinueKey: 330
-  fadeSpeed: 1
+  fadeSpeed: 2
   textFadeDuration: 0.4
   continueImage: {fileID: 765457824}
   spaceSprite: {fileID: 1716875757, guid: a2329de5406feb5479520c797d5cc655, type: 3}
@@ -923,13 +923,13 @@ MonoBehaviour:
   resizeDuration: 0.2
   audioSource: {fileID: 1460295544}
   typeSfx: {fileID: 8300000, guid: f8fdae2689b573644b52b606fdfa8e95, type: 3}
-  typeSfxBasePitch: 0.494
-  typeSfxPitchVariance: 0.22
-  typeSfxVolume: 0.356
+  typeSfxBasePitch: 0.598
+  typeSfxPitchVariance: 0.2104
+  typeSfxVolume: 0.445
   skipTypeSfxOnSpaces: 1
   continueSfx: {fileID: 8300000, guid: ab79fddac18cdc6418d34d6ec39c123d, type: 3}
-  continueSfxPitch: 0.785
-  continueSfxVolume: 0.671
+  continueSfxPitch: 0.453
+  continueSfxVolume: 0.418
   nextSceneName: Level_BlockingT
   finalFadeSpeed: 1
 --- !u!4 &1460295543
