@@ -2114,7 +2114,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1fedccdb58bc8ed48a203af71fd12797, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainMenu
-  gameScene: PauseMenuTemplate
+  gameScene: 2DCinematic
   creditsScene: Credits
   MainMenuScene: MainMenu
   mainMenuPanel: {fileID: 1397530167}
