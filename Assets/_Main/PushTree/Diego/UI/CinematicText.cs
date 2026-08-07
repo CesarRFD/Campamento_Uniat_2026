@@ -3,6 +3,7 @@ using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.SceneManagement;
 
 public class CinematicText : MonoBehaviour {
     [System.Serializable]
@@ -11,6 +12,8 @@ public class CinematicText : MonoBehaviour {
 
         [TextArea(2, 4)] public string message;
     }
+
+    private enum InputDevice { Keyboard, Controller }
 
 
     [Header("References")] [SerializeField] private TMP_Text textUI;
@@ -25,12 +28,23 @@ public class CinematicText : MonoBehaviour {
 
 
     [Header("Control")] [SerializeField] private KeyCode continueKey = KeyCode.Space;
+    [SerializeField] private KeyCode controllerContinueKey = KeyCode.JoystickButton0; // Botón A (Xbox)
 
 
     [Header("Fade")] [SerializeField] private float fadeSpeed = 2f;
     [SerializeField] private float textFadeDuration = 0.4f;
 
+
     [Header("Continue Text")] [SerializeField] private TMP_Text continueText;
+    [SerializeField] private string continueTextFormat = "< [{0}] >"; // {0} se reemplaza por SPACE o A
+    [SerializeField] private string keyboardLabel = "SPACE";
+    [SerializeField] private string controllerLabel = "A";
+
+
+    [Header("Scene Load")]
+    [SerializeField] private string nextSceneName;
+    [SerializeField] private float finalFadeSpeed = 1f;
+
 
     private Coroutine typingCoroutine;
     private Coroutine changeCoroutine;
@@ -39,6 +53,8 @@ public class CinematicText : MonoBehaviour {
     private bool changingScene;
 
     private int currentFrame = 0;
+
+    private InputDevice lastDevice = InputDevice.Keyboard;
 
 
 
@@ -50,6 +66,8 @@ public class CinematicText : MonoBehaviour {
         SetAlpha(textUI, 1f);
         SetAlpha(continueText, 0f);
 
+        UpdateContinueLabel();
+
         ShowFrame();
 
         StartCoroutine(FadeBlack(0));
@@ -58,7 +76,13 @@ public class CinematicText : MonoBehaviour {
 
 
     void Update() {
-        if (!Input.GetKeyDown(continueKey))
+        DetectInputDevice();
+
+        bool pressedContinue =
+            Input.GetKeyDown(continueKey) ||
+            Input.GetKeyDown(controllerContinueKey);
+
+        if (!pressedContinue)
             return;
 
         // No deja avanzar mientras escribe
@@ -68,6 +92,34 @@ public class CinematicText : MonoBehaviour {
         continueText.gameObject.SetActive(false);
 
         NextFrame();
+    }
+
+
+
+    void DetectInputDevice() {
+        // Prioridad al mando: si se presiona el botón A, marcamos como Controller
+        if (Input.GetKeyDown(controllerContinueKey)){
+            SetDevice(InputDevice.Controller);
+            return;
+        }
+
+        // Cualquier tecla de teclado (o mouse) que no sea joystick marca Keyboard
+        if (Input.anyKeyDown && !Input.GetKeyDown(controllerContinueKey)){
+            SetDevice(InputDevice.Keyboard);
+        }
+    }
+
+    void SetDevice(InputDevice device) {
+        if (lastDevice == device)
+            return;
+
+        lastDevice = device;
+        UpdateContinueLabel();
+    }
+
+    void UpdateContinueLabel() {
+        string label = lastDevice == InputDevice.Controller ? controllerLabel : keyboardLabel;
+        continueText.text = string.Format(continueTextFormat, label);
     }
 
 
@@ -114,6 +166,7 @@ public class CinematicText : MonoBehaviour {
 
         isTyping = false;
 
+        UpdateContinueLabel();
         continueText.gameObject.SetActive(true);
 
         SetAlpha(continueText, 0f);
@@ -220,6 +273,45 @@ public class CinematicText : MonoBehaviour {
 
     void EndCinematic() {
         Debug.Log("Se acabó la cinemática");
+
+        StartCoroutine(FinalFadeAndLoad());
+    }
+
+    IEnumerator FinalFadeAndLoad() {
+        changingScene = true;
+
+        // Desvanece los textos por si quedó alguno visible
+        yield return StartCoroutine(FadeText(textUI, 0f, textFadeDuration));
+
+        if (continueText.gameObject.activeSelf)
+            yield return StartCoroutine(FadeText(continueText, 0f, textFadeDuration));
+
+        continueText.gameObject.SetActive(false);
+
+        // Fade out final a negro
+        yield return StartCoroutine(FadeBlackFinal(1));
+
+        if (!string.IsNullOrEmpty(nextSceneName)){
+            SceneManager.LoadScene(nextSceneName);
+        } else {
+            Debug.LogWarning("No se asignó un nextSceneName en el Inspector.");
+        }
+    }
+
+    IEnumerator FadeBlackFinal(float targetAlpha) {
+        float alpha = blackScreen.color.a;
+
+        while (!Mathf.Approximately(alpha, targetAlpha)){
+            alpha = Mathf.MoveTowards(
+            alpha,
+            targetAlpha,
+            finalFadeSpeed * Time.deltaTime
+            );
+
+            blackScreen.color = new Color(0, 0, 0, alpha);
+
+            yield return null;
+        }
     }
 }
 }

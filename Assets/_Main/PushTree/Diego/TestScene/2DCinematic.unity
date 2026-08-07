@@ -153,7 +153,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -257}
+  m_AnchoredPosition: {x: 0, y: -319}
   m_SizeDelta: {x: 838.6788, y: 177.96082}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &366309552
@@ -178,8 +178,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: ...
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: f0df5959ad2b3cb4e8de27d6ff2f4498, type: 2}
+  m_sharedMaterial: {fileID: 3300293719298518646, guid: f0df5959ad2b3cb4e8de27d6ff2f4498, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -315,8 +315,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: < [SPACE] >
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: f0df5959ad2b3cb4e8de27d6ff2f4498, type: 2}
+  m_sharedMaterial: {fileID: 3300293719298518646, guid: f0df5959ad2b3cb4e8de27d6ff2f4498, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -427,8 +427,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 187}
-  m_SizeDelta: {x: 804, y: 525}
+  m_AnchoredPosition: {x: 0, y: 145}
+  m_SizeDelta: {x: 860, y: 700}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &646267564
 MonoBehaviour:
@@ -822,19 +822,29 @@ MonoBehaviour:
   imageUI: {fileID: 2080923397}
   blackScreen: {fileID: 646267564}
   frames:
-  - image: {fileID: 21300000, guid: a0b982dab3ab22b44acaf9a5a9187a95, type: 3}
-    message: Lore Ipsum
-  - image: {fileID: 21300000, guid: bdbae6372a28ce24cb5c21e2e6a13ec7, type: 3}
-    message: The seas part for we alone
-  - image: {fileID: 21300000, guid: d4174a8f1a490454487714faa692c2cb, type: 3}
-    message: 'My love for you knows no boundaries
-
-      I''m so proud of you...'
+  - image: {fileID: 21300000, guid: d66e5a39b464a7e489be66ecfcace951, type: 3}
+    message: '"Todo me guia hacia ese lugar... pero que es este mal presentimiento?"'
+  - image: {fileID: 21300000, guid: 2a44fd77b8b521d43aa29ecb08515ec5, type: 3}
+    message: '"Debo encontrarla, llevo tanto tiempo buscando."'
+  - image: {fileID: 21300000, guid: 733c31a1c4e91d448abe8ed4680f6753, type: 3}
+    message: '"Esos desgraciados nos separaron, solo queriamos vivir en paz."'
+  - image: {fileID: 21300000, guid: cbbaf7e99f45f3348b0f7bd1b6775fbc, type: 3}
+    message: '"No importa... yo solo quiero volver a como era antes."'
+  - image: {fileID: 21300000, guid: 27fab9d9bae94be4e9fecc8db2a972b3, type: 3}
+    message: '"...!"'
+  - image: {fileID: 21300000, guid: 56a5191ff87948d46afc5c23103543eb, type: 3}
+    message: '"Ya... fue suficiente... los matare a todos y cada uno de ustedes malditos!"'
   letterDelay: 0.08
   continueKey: 32
+  controllerContinueKey: 330
   fadeSpeed: 1
   textFadeDuration: 0.4
   continueText: {fileID: 444160485}
+  continueTextFormat: < [{0}] >
+  keyboardLabel: SPACE
+  controllerLabel: A
+  nextSceneName: Level_BlockingT
+  finalFadeSpeed: 1
 --- !u!4 &1460295543
 Transform:
   m_ObjectHideFlags: 0
@@ -1039,8 +1049,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 187}
-  m_SizeDelta: {x: 800, y: 520}
+  m_AnchoredPosition: {x: 0, y: 143}
+  m_SizeDelta: {x: 850, y: 700}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2080923397
 MonoBehaviour:
