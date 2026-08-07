@@ -35,10 +35,28 @@ public class CinematicText : MonoBehaviour {
     [SerializeField] private float textFadeDuration = 0.4f;
 
 
-    [Header("Continue Text")] [SerializeField] private TMP_Text continueText;
-    [SerializeField] private string continueTextFormat = "< [{0}] >"; // {0} se reemplaza por SPACE o A
-    [SerializeField] private string keyboardLabel = "SPACE";
-    [SerializeField] private string controllerLabel = "A";
+    [Header("Continue Icon")]
+    [SerializeField] private Image continueImage;
+    [SerializeField] private Sprite spaceSprite; // Icono de SPACE (teclado)
+    [SerializeField] private Sprite aSprite;      // Icono de A (Xbox)
+    [SerializeField] private Vector2 spaceSize = new Vector2(120f, 40f);
+    [SerializeField] private Vector2 aSize = new Vector2(50f, 50f);
+    [SerializeField] private float resizeDuration = 0.2f;
+
+
+    [Header("Audio - Type Sfx")]
+    [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioClip typeSfx;        // Sonido de "blip" por letra
+    [SerializeField] [Range(0.1f, 2f)] private float typeSfxBasePitch = 1f;
+    [SerializeField] [Range(0f, 0.3f)] private float typeSfxPitchVariance = 0.1f;
+    [SerializeField] [Range(0f, 1f)] private float typeSfxVolume = 0.6f;
+    [SerializeField] private bool skipTypeSfxOnSpaces = true;
+
+
+    [Header("Audio - Continue Sfx")]
+    [SerializeField] private AudioClip continueSfx;    // Sonido al presionar Space/A
+    [SerializeField] [Range(0.1f, 2f)] private float continueSfxPitch = 1f;
+    [SerializeField] [Range(0f, 1f)] private float continueSfxVolume = 1f;
 
 
     [Header("Scene Load")]
@@ -48,6 +66,7 @@ public class CinematicText : MonoBehaviour {
 
     private Coroutine typingCoroutine;
     private Coroutine changeCoroutine;
+    private Coroutine resizeCoroutine;
 
     private bool isTyping;
     private bool changingScene;
@@ -61,12 +80,14 @@ public class CinematicText : MonoBehaviour {
     void Start() {
         blackScreen.color = new Color(0, 0, 0, 1);
 
-        continueText.gameObject.SetActive(false);
+        continueImage.gameObject.SetActive(false);
 
         SetAlpha(textUI, 1f);
-        SetAlpha(continueText, 0f);
+        SetAlpha(continueImage, 0f);
 
-        UpdateContinueLabel();
+        // Al arrancar, setea sprite y tamaño directo, sin animar
+        continueImage.sprite = spaceSprite;
+        continueImage.rectTransform.sizeDelta = spaceSize;
 
         ShowFrame();
 
@@ -89,7 +110,9 @@ public class CinematicText : MonoBehaviour {
         if (isTyping || changingScene)
             return;
 
-        continueText.gameObject.SetActive(false);
+        PlayContinueSfx();
+
+        continueImage.gameObject.SetActive(false);
 
         NextFrame();
     }
@@ -114,12 +137,34 @@ public class CinematicText : MonoBehaviour {
             return;
 
         lastDevice = device;
-        UpdateContinueLabel();
+        UpdateContinueSprite();
     }
 
-    void UpdateContinueLabel() {
-        string label = lastDevice == InputDevice.Controller ? controllerLabel : keyboardLabel;
-        continueText.text = string.Format(continueTextFormat, label);
+    void UpdateContinueSprite() {
+        Sprite targetSprite = lastDevice == InputDevice.Controller ? aSprite : spaceSprite;
+        Vector2 targetSize = lastDevice == InputDevice.Controller ? aSize : spaceSize;
+
+        continueImage.sprite = targetSprite;
+
+        if (resizeCoroutine != null)
+            StopCoroutine(resizeCoroutine);
+
+        resizeCoroutine = StartCoroutine(ResizeImage(continueImage.rectTransform, targetSize, resizeDuration));
+    }
+
+    IEnumerator ResizeImage(RectTransform rect, Vector2 targetSize, float duration) {
+        Vector2 startSize = rect.sizeDelta;
+        float t = 0f;
+
+        while (t < duration){
+            t += Time.deltaTime;
+
+            rect.sizeDelta = Vector2.Lerp(startSize, targetSize, t / duration);
+
+            yield return null;
+        }
+
+        rect.sizeDelta = targetSize;
     }
 
 
@@ -160,19 +205,29 @@ public class CinematicText : MonoBehaviour {
         for (int i = 0; i <= totalCharacters; i++){
             textUI.maxVisibleCharacters = i;
 
+            // Sonido de "blip" por cada letra que aparece (i=0 es antes de la primera letra)
+            if (i > 0 && i <= message.Length){
+                char c = message[i - 1];
+
+                bool isWhitespace = char.IsWhiteSpace(c);
+
+                if (!(skipTypeSfxOnSpaces && isWhitespace)){
+                    PlayTypeSfx();
+                }
+            }
+
             yield return new WaitForSeconds(letterDelay);
         }
 
 
         isTyping = false;
 
-        UpdateContinueLabel();
-        continueText.gameObject.SetActive(true);
+        continueImage.gameObject.SetActive(true);
 
-        SetAlpha(continueText, 0f);
+        SetAlpha(continueImage, 0f);
 
         yield return StartCoroutine(
-        FadeText(continueText, 1f, textFadeDuration)
+        FadeImage(continueImage, 1f, textFadeDuration)
         );
     }
 
@@ -201,21 +256,21 @@ public class CinematicText : MonoBehaviour {
     IEnumerator ChangeFrame() {
         changingScene = true;
 
-        // Desvanecer ambos textos al mismo tiempo
+        // Desvanecer texto e icono al mismo tiempo
         Coroutine textFade = StartCoroutine(FadeText(textUI, 0f, textFadeDuration));
-        Coroutine continueFade = StartCoroutine(FadeText(continueText, 0f, textFadeDuration));
+        Coroutine iconFade = StartCoroutine(FadeImage(continueImage, 0f, textFadeDuration));
 
         yield return textFade;
-        yield return continueFade;
+        yield return iconFade;
 
-        continueText.gameObject.SetActive(false);
+        continueImage.gameObject.SetActive(false);
 
         // Ahora sí, tapa la imagen
         yield return StartCoroutine(FadeBlack(1));
 
         // Restaurar alpha para el siguiente mensaje
         SetAlpha(textUI, 1f);
-        SetAlpha(continueText, 0f);
+        SetAlpha(continueImage, 0f);
 
         // Cambiar imagen y empezar el nuevo texto
         ShowFrame();
@@ -244,11 +299,36 @@ public class CinematicText : MonoBehaviour {
         text.color = color;
     }
 
+    IEnumerator FadeImage(Image img, float targetAlpha, float duration) {
+        Color color = img.color;
+        float startAlpha = color.a;
+        float t = 0f;
+
+        while (t < duration){
+            t += Time.deltaTime;
+
+            color.a = Mathf.Lerp(startAlpha, targetAlpha, t / duration);
+            img.color = color;
+
+            yield return null;
+        }
+
+        color.a = targetAlpha;
+        img.color = color;
+    }
+
     void SetAlpha(TMP_Text text, float alpha) {
         Color c = text.color;
         c.a = alpha;
         text.color = c;
     }
+
+    void SetAlpha(Image img, float alpha) {
+        Color c = img.color;
+        c.a = alpha;
+        img.color = c;
+    }
+
     IEnumerator FadeBlack(float targetAlpha) {
         float alpha = blackScreen.color.a;
 
@@ -271,6 +351,29 @@ public class CinematicText : MonoBehaviour {
 
 
 
+    void PlayTypeSfx() {
+        if (audioSource == null || typeSfx == null)
+            return;
+
+        // Pitch base + variación aleatoria, estilo retro
+        float pitch = typeSfxBasePitch + Random.Range(-typeSfxPitchVariance, typeSfxPitchVariance);
+
+        audioSource.pitch = pitch;
+        audioSource.PlayOneShot(typeSfx, typeSfxVolume);
+        audioSource.pitch = 1f;
+    }
+
+    void PlayContinueSfx() {
+        if (audioSource == null || continueSfx == null)
+            return;
+
+        audioSource.pitch = continueSfxPitch;
+        audioSource.PlayOneShot(continueSfx, continueSfxVolume);
+        audioSource.pitch = 1f;
+    }
+
+
+
     void EndCinematic() {
         Debug.Log("Se acabó la cinemática");
 
@@ -280,13 +383,13 @@ public class CinematicText : MonoBehaviour {
     IEnumerator FinalFadeAndLoad() {
         changingScene = true;
 
-        // Desvanece los textos por si quedó alguno visible
+        // Desvanece el texto por si quedó visible
         yield return StartCoroutine(FadeText(textUI, 0f, textFadeDuration));
 
-        if (continueText.gameObject.activeSelf)
-            yield return StartCoroutine(FadeText(continueText, 0f, textFadeDuration));
+        if (continueImage.gameObject.activeSelf)
+            yield return StartCoroutine(FadeImage(continueImage, 0f, textFadeDuration));
 
-        continueText.gameObject.SetActive(false);
+        continueImage.gameObject.SetActive(false);
 
         // Fade out final a negro
         yield return StartCoroutine(FadeBlackFinal(1));
