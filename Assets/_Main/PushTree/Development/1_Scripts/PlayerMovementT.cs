@@ -7,6 +7,8 @@ public class PlayerMovementT : MonoBehaviour
 {
     [SerializeField, Min(0f)] private float moveSpeed = 5f;
 
+    [SerializeField] private Animator anim;
+
     private Rigidbody _rigidbody;
     private InputAction _moveAction;
     private Vector2 _movementInput;
@@ -51,9 +53,14 @@ public class PlayerMovementT : MonoBehaviour
     private void Update()
     {
         _movementInput = _moveAction.ReadValue<Vector2>();
-
-        if (_movementInput.sqrMagnitude > 1f)
+        
+        if (_movementInput.sqrMagnitude >= 1f){
             _movementInput.Normalize();
+            anim.SetBool("Walking", true);
+        }
+        if (_movementInput.sqrMagnitude == 0f){
+            anim.SetBool("Walking", false);
+        }
     }
 
     private void FixedUpdate()

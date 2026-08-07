@@ -1,8 +1,8 @@
-﻿namespace _Main.PushTree.Development.Scripts
+﻿namespace _Main.PushTree.Development._1_Scripts
 {
 using System;
 using System.Collections;
-using _1_Scripts;
+using Scripts;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Serialization;
@@ -14,6 +14,7 @@ using UnityEngine.Serialization;
         [Header("Referencias")]
         [SerializeField] private Camera playerCamera;
         [FormerlySerializedAs("controlMaster")] [SerializeField] private ControlMasterT controlMasterT;
+        [SerializeField] private Animator anim;
 
         [Header("Dirección con Gamepad")]
         [SerializeField, Range(0f, 1f)]
@@ -329,18 +330,16 @@ using UnityEngine.Serialization;
             _isPreparingDash = false;
             _isDashing = true;
 
-            _receivedChargeValue =
-                Mathf.Clamp01(chargeValue);
+            _receivedChargeValue = Mathf.Clamp01(chargeValue);
+
+            anim.SetBool("Dash", true);
 
             Debug.Log(
-                $"Dash iniciado con carga: " +
-                $"{_receivedChargeValue:F2}"
+            $"Dash iniciado con carga: " +
+            $"{_receivedChargeValue:F2}"
             );
 
             PerformSmoothDash();
-
-            // Para usar teletransporte:
-            // PerformInstantDash();
         }
 
         private void OnDashCancelled()
@@ -355,6 +354,8 @@ using UnityEngine.Serialization;
 
                 return;
             }
+            
+            
 
             if (!_isDashing)
                 return;
@@ -364,6 +365,8 @@ using UnityEngine.Serialization;
                 StopCoroutine(_dashCoroutine);
                 _dashCoroutine = null;
             }
+            
+            anim.SetBool("Dash", false);
 
             FinishDash(DashResult.Cancelled);
         }
