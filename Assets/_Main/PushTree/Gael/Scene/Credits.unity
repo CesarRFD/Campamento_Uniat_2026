@@ -419,8 +419,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Artistas: \n- Valeria Riezco Garcia\n- Kenia Citlally Cardenas Acosta\n-
-    Rebeca R\xEDos Medel\n- Man\xFA (cambiar esto)"
+  m_text: "Artistas: \n- Vel Medel\n- Kency Cardenas\n- Manuel Vazquez\r\n- Diego
+    Porras\r\n- Valeria Riezco\r\n- Kim Maa Yong"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 171c021e77c38394dbf3d3cebbcb5130, type: 2}
   m_sharedMaterial: {fileID: 3300293719298518646, guid: 171c021e77c38394dbf3d3cebbcb5130, type: 2}
